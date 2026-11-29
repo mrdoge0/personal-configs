@@ -185,4 +185,11 @@ case ${SHDISTRO} in
 										alias vinix='sudo nvim /etc/nixos/configuration.nix'
 										alias vinixhw='sudo nvim /etc/nixos/hardware-configuration.nix'
 										;;
+	Android)							# Termux
+										export TX11_LAUNCHER_COMMAND="source $(dirname ${0}:A)/libexec/termux-xfce.sh"
+										alias aptup='pkg upgrade && apt autoremove'
+										alias aptin='pkg install'
+										alias termux-xfce="${TX11_LAUNCHER_COMMAND}"
+										alias xfce="${TX11_LAUNCHER_COMMAND}"
+										;;
 esac
