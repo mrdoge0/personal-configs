@@ -86,7 +86,7 @@
 			"type": "cpu",
 			"key": "┣ 󰻠 ",
 			"keyColor": "green",
-			"format": "{name} ({cores-physical}C / {cores-logical}T @ {freq-max})"
+			"format": "{vendor} {name} ({core-types}C @ {freq-max})"
 		},
 		
 		{
