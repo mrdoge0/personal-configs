@@ -5,7 +5,7 @@
 # Check deps
 for __TX11_LAUNCHER_DEP in 'which' 'am' 'dbus-launch' 'dpkg-query' 'getprop' 'pkg' 'termux-x11' 'xfce4-session'; do
   echo " - checking for ${__TX11_LAUNCHER_DEP}"
-  which ${__TX11_LAUNCHER_DEP} > /dev/null 2> /dev/null || exit 1
+  which ${__TX11_LAUNCHER_DEP} > /dev/null 2> /dev/null || return 1
 done
 unset __TX11_LAUNCHER_DEP
 
