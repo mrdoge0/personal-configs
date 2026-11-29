@@ -153,7 +153,7 @@ alias u='update-all'
 alias cu='checkupdates-all'
 
 # Zsh quality of life improvement aliases
-alias refresh='cd ~/.pc && git pull && cd ~ && source ~/.zshrc'
+alias refresh='update-all conf && source ~/.zshrc'
 alias vizsh='echo "use github you dumbass" && false'
 
 # Distro-specific aliases
