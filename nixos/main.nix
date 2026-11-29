@@ -128,7 +128,37 @@ in
       # RetroArch (weirdly, this is how you declare RetroArch in NixOS)
       desktopManager.retroarch = {
         enable = true;
-        package = pkgs.retroarch-free;
+        package = (pkgs.retroarch.withCores (cores: with cores; [
+          # Nintendo DS (melonDS)
+          melonds
+
+          # Nintendo GameCube / Wii (Dolphin)
+          dolphin
+
+          # SEGA Genesis (Genesis Plus GX)
+          genesis-plus-gx
+
+          # Nintendo Entertainment System / Famicom (Nestopia)
+          nestopia
+
+          # SONY PS (PCSX Rearmed)
+          pcsx_rearmed
+
+          # SONY PS 2 (PCSX2)
+          pcsx2
+
+          # SONY PSP (PPSSPP)
+          ppsspp
+
+          # Nintendo Game Boy (Sameboy)
+          sameboy
+
+          # Nintendo SNES (SNES9x)
+          snes9x
+
+          # Nintendo Game Boy Advance (mGBA)
+          mgba
+        ]));
       };
     };
 
@@ -610,6 +640,16 @@ in
     };
   };
 
+  # Virtualization and containerization
+  virtualisation = {
+    # Waydroid
+    waydroid = {
+      enable = true;
+      package = pkgs.waydroid-nftables;
+    };
+  };
+  
+
   # Home Manager configuration
   home-manager = {
     # Config for my user
@@ -695,6 +735,7 @@ in
 
         # FS progs
         btrfs-progs
+        dosfstools
         e2fsprogs
         erofs-utils
 
@@ -783,6 +824,7 @@ in
       swaybg
       swaylock-plugin
       swaynotificationcenter
+      wl-clipboard
 
       # GNOME stuff
       baobab
