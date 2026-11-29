@@ -21,7 +21,7 @@
 			"type": "os",
 			"key": "┏ 󰀲 ",
 			"keyColor": "green",
-			"format": "{name} {version}"
+			"format": "{name} {version} {codename}"
 		},
 
 		{
