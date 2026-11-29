@@ -3,8 +3,8 @@
 
     // Logo image
 	"logo": {
-		"type": "sixel", 
-		"source": "~/.pc/fastfetch/miki.png", 
+		"type": "chafa", 
+		"source": "/data/data/com.termux/files/home/.pc/fastfetch/miki.png", 
 		"width": 27
 	},
 
