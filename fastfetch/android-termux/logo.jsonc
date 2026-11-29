@@ -3,7 +3,7 @@
 
     // Logo image
 	"logo": {
-		"type": "auto", 
+		"type": "sixel", 
 		"source": "~/.pc/fastfetch/miki.png", 
 		"width": 27
 	},
