@@ -10,7 +10,7 @@
 		// Title
 		{
 			"type": "title",
-			"format": "━━━━━━┫ {user-name-colored} @ {host-name-colored} ┣━━━━━━"
+			"format": "━━━━━━┫ {host-name-colored} ┣━━━━━━"
 		},
 
 		"break",
@@ -103,7 +103,7 @@
 			"format": "{used} / {total} ({percentage})"
 		},
 		
-        	{
+        {
 			"type": "swap",
 			"key": "┃ ┗ 󰓡 ",
 			"keyColor": "green",
