@@ -115,6 +115,22 @@ in
   console.useXkbConfig = true;
   i18n.extraLocales = [ "en_US.UTF-8/UTF-8" ];
 
+  # Go full nuclear about documentation
+  # (excl. man pages; they can stay)
+  documentation = {
+    enable = false;
+    doc.enable = false;
+    dev.enable = false;
+    man = {
+      enable = true;
+      cache.enable = false;
+      mandoc.enable = false;
+      man-db.enable = false;
+    };
+    info.enable = false;
+    nixos.enable = false;
+  };
+
   # Services
   services = {
     # X11/Wayland
@@ -732,6 +748,7 @@ in
         psmisc
         usbutils
         vulkan-tools
+        xwininfo
 
         # FS progs
         btrfs-progs
