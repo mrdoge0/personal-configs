@@ -15,6 +15,13 @@ let
 in
 
 {
+  # Imports
+  imports = [
+    # Flake: Hyper Simple Flakes Collection
+    #   (a collection of vibecoded flakes)
+    hypersimple-flakes-collection.nixosModules.default
+  ];
+
   # Services
   services = {
     # Guest rule for SSH
@@ -60,6 +67,12 @@ in
         wlrobs
         obs-vaapi
       ];
+    };
+
+    # Legacy Launcher (my favorite pirated Minecraft launcher)
+    legacy-launcher = {
+      enable = true;
+      javaPackage = pkgs.temurin-jre-bin-21;
     };
   };
 
@@ -127,8 +140,5 @@ in
       url = "https://raw.githubusercontent.com/mrdoge0/personal-configs/refs/heads/main/gentoo/patches/games-util/mangohud/mangohud-0.8.4-ram_text-vram_text.patch";
       hash = "sha256-4fVzyc+VaWH3NvistZPP5UsetSth2RbIn2pkr25QuA0=";
     } ) ]; } ) )
-
-    # Legacy Launcher (my (or Mistral's) own vibecoded flake since nixpkgs will never publish pirated stuff :D)
-    hypersimple-flakes-collection.packages.x86_64-linux.legacy-launcher
   ];
 }
