@@ -10,7 +10,7 @@
 
       mkLegacyLauncher = javaPackage: pkgs.stdenv.mkDerivation rec {
         pname = "legacy-launcher";
-        version = "1.1";
+        version = "1.2";
 
         src = pkgs.fetchurl {
           url = "https://dl.llaun.ch/legacy/bootstrap";
