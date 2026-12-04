@@ -770,8 +770,8 @@ in
         karere
         materialgram
 
-        # Data recovery (cus i still have a dead hdd to rescue data from)
-        testdisk-qt
+        # GeoGebra
+        geogebra6
 
         # VPN
         proton-vpn
@@ -796,6 +796,9 @@ in
 
         # Discord
         discord
+
+        # scrcpy
+        scrcpy
       ];
     };
 
