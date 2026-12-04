@@ -45,8 +45,9 @@ in
     # Declaratively set the channel to NixOS Unstable
     autoUpgrade.channel = "https://channels.nixos.org/nixos-unstable";
 
-    # It's okay to have the stateVersion as the latest stable (26.05) rather than the version that unstable is currently the beta of (26.11)
-    stateVersion = "26.05";
+    # It's okay to have the stateVersion as the latest stable (26.11) rather than the version that unstable is currently the beta of (27.05)
+    # Although I will set stateVersion to 27.05
+    stateVersion = "27.05";
   };
   nixpkgs.config = {
     # Proprietary packages are a good idea because I'm not a femboy yet (though I'm on the path :D)
@@ -208,7 +209,6 @@ in
       wireplumber.enable = true;
       audio.enable = true;
       pulse.enable = true;
-      jack.enable = true;
       alsa = {
         enable = true;
         support32Bit = true;
@@ -678,7 +678,7 @@ in
 
       # Core HM config
       home = {
-        stateVersion = "26.05";
+        stateVersion = "27.05";
         homeDirectory = "/home/Teto";
         username = "Teto";
       };
@@ -744,6 +744,7 @@ in
         mesa-demos
         nerdfetch
         nixfmt
+        iotop
         pciutils
         psmisc
         usbutils
