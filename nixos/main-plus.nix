@@ -72,7 +72,7 @@ in
     # Legacy Launcher (my favorite pirated Minecraft launcher)
     legacy-launcher = {
       enable = true;
-      javaPackage = pkgs.temurin-jre-bin-21;
+      javaPackage = pkgs.temurin-jre-bin-25;
     };
   };
 
