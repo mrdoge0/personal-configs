@@ -764,7 +764,7 @@ in
               icon-wifi = "󰖩";
               icon-ethernet = "󰈀";
               icon-disconnected = "󰖪";
-              signal-icons = ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"];
+              signal-icons = [ "󰤯" "󰤟" "󰤢" "󰤥" "󰤨" ];
               format-alt = "↓{down} ↑{up}";
             };
           };
