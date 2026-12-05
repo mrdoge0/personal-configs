@@ -733,7 +733,7 @@ in
             ];
 
             # Define the shutdown button
-            custom/rofi-shutdown = {
+            "custom/rofi-shutdown" = {
               format = "󰐥";
               on-click = "env ~/.pc/bin/rofi-shutdown";
             };
