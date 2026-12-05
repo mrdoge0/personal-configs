@@ -244,7 +244,7 @@ in
 
         # Metrolist
         {
-          appId = "com.metrolist.desktop;
+          appId = "com.metrolist.desktop";
           origin = "flatpark";
         }
 
