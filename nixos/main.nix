@@ -696,7 +696,7 @@ in
         file = {
           ".config/fastfetch".source              = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/fastfetch/nixos-mangowm";
           ".config/mango".source                  = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mango";
-          ".config/mangobar/style.css".source     = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar/style.css;
+          ".config/mangobar/style.css".source     = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar/style.css";
           ".config/MangoHud/MangoHud.conf".source = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
           ".config/rofi".source                   = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/rofi";
           ".config/swaync".source                 = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/swaync";
