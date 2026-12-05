@@ -28,9 +28,6 @@ let
 
   # Fetch the MangoBar HM Flake
   mangobar = builtins.getFlake "github:mangowm/mangobar/main";
-
-  # Fetch the Metrolist Flake
-  metrolist = builtins.getFlake "github:MetrolistGroup/Metrolist";
 in
 
 {
@@ -229,6 +226,12 @@ in
           name = "flathub-beta";
           location = "https://flathub.org/beta-repo/flathub-beta.flatpakrepo";
         }
+
+        # Flatpark
+        {
+          name = "flatpark";
+          location = "https://dl.flatpark.org/flatpark.flatpakrepo";
+        }
       ];
 
       # Explicitly installed packages (nix-flatpak)
@@ -237,6 +240,12 @@ in
         {
           appId = "com.github.tchx84.Flatseal";
           origin = "flathub";
+        }
+
+        # Metrolist
+        {
+          appId = "com.metrolist.desktop;
+          origin = "flatpark";
         }
 
         # FDM
@@ -790,9 +799,6 @@ in
 
         # scrcpy
         scrcpy
-
-        # Metrolist
-        metrolist
       ];
     };
 
