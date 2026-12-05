@@ -28,6 +28,9 @@ let
 
   # Fetch the MangoBar HM Flake
   mangobar = builtins.getFlake "github:mangowm/mangobar/main";
+
+  # Fetch the home-git-clone HM Flake
+  home-git-clone = builtins.getFlake "github:rytswd/home-git-clone/main";
 in
 
 {
@@ -674,13 +677,30 @@ in
       imports = [
         # Flake: MangoBar
         mangobar.homeManagerModules.default
+
+        # Flake: home-git-clone
+        home-git-clone.homeManagerModules.default
       ];
 
       # Core HM config
       home = {
+        # Actually core HM config
         stateVersion = "27.05";
         homeDirectory = "/home/Teto";
         username = "Teto";
+
+        # Set up home-git-clone to declaratively set up my dotfile repo to "~/.pc"
+        gitClone.".pc".url = "https://github.com/mrdoge0/personal-configs";
+
+        # Required dotfile symlinks from the repo
+        file = {
+          ".config/fastfetch".source              = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/fastfetch/nixos-mangowm";
+          ".config/mango".source                  = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mango";
+          ".config/mangobar/style.css".source     = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar/style.css;
+          ".config/MangoHud/MangoHud.conf".source = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
+          ".config/rofi".source                   = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/rofi";
+          ".config/swaync".source                 = lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/swaync";
+        };
       };
 
       # Services
