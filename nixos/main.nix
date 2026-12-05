@@ -672,7 +672,7 @@ in
   # Home Manager configuration
   home-manager = {
     # Config for my user
-    users.Teto = {
+    users.Teto = { config, ... }: {
       # HM Imports
       imports = [
         # Flake: MangoBar
@@ -694,12 +694,12 @@ in
 
         # Required dotfile symlinks from the repo
         file = {
-          ".config/fastfetch".source              = link "/home/Teto/.pc/fastfetch/nixos-mangowm";
-          ".config/mango".source                  = link "/home/Teto/.pc/mango";
-          ".config/mangobar/style.css".source     = link "/home/Teto/.pc/mangobar/style.css";
-          ".config/MangoHud/MangoHud.conf".source = link "/home/Teto/.pc/MangoHud.conf";
-          ".config/rofi".source                   = link "/home/Teto/.pc/rofi";
-          ".config/swaync".source                 = link "/home/Teto/.pc/swaync";
+          ".config/fastfetch".source              = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/fastfetch/nixos-mangowm";
+          ".config/mango".source                  = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mango";
+          ".config/mangobar/style.css".source     = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar/style.css";
+          ".config/MangoHud/MangoHud.conf".source = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
+          ".config/rofi".source                   = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/rofi";
+          ".config/swaync".source                 = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/swaync";
         };
       };
 
