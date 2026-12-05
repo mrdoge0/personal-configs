@@ -691,12 +691,16 @@ in
 
           # Settings
           settings = {
+            # Interval
             sys-interval = 1;
+
+            # Modules on left
             modules-left = [
               "workspaces"
-              "layout"
               "window"
             ];
+
+            # Modules on right
             modules-right = [
               "tray"
               "hideclients"
@@ -705,7 +709,44 @@ in
               "cpu"
               "memory"
               "clock#time"
+              "custom/rofi-shutdown"
             ];
+
+            # Define the shutdown button
+            custom/rofi-shutdown = {
+              format = "󰐥";
+              on-click = "env ~/.pc/bin/rofi-shutdown";
+            };
+
+            # Configuring the tray (default icon size is too big)
+            tray = {
+              icon-size = 24;
+              spacing = 8;
+            };
+
+            # PA (actually PW) config
+            pulseaudio = {
+              format = "{icon} {volume}% {bt}";
+              format-muted = "󰝟 {volume}% {bt}";
+              icons = [ "󰝟" "󰕿" "󰕾" ];
+              icon-bluetooth = "󰂯";
+            };
+
+            # CPU and RAM formats
+            cpu.format = " {load}%";
+            memory.format = " {}%";
+
+            # Network
+            network = {
+              format = "{icon} {ifname}";
+              format-wifi = "{signal} {ssid}";
+              format-disconnected = "{icon}";
+              icon-wifi = "󰖩";
+              icon-ethernet = "󰈀";
+              icon-disconnected = "󰖪";
+              signal-icons = ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"];
+              format-alt = "↓{down} ↑{up}";
+            };
           };
         };
       };
