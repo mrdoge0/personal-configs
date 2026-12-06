@@ -692,14 +692,29 @@ in
         # Set up home-git-clone to declaratively set up my dotfile repo to "~/.pc"
         gitClone.".pc".url = "https://github.com/mrdoge0/personal-configs";
 
-        # Required dotfile symlinks from the repo
+        # Required dotfile symlinks from the repo and dumb terminals
         file = {
+          # Symlink time
           ".config/fastfetch".source              = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/fastfetch/nixos-mangowm";
           ".config/mango".source                  = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mango";
           ".config/mangobar/style.css".source     = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar/style.css";
           ".config/MangoHud/MangoHud.conf".source = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
           ".config/rofi".source                   = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/rofi";
           ".config/swaync".source                 = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/swaync";
+
+          # Dumb terminal time
+          ".zshrc".text = ''
+            source /home/Teto/.pc/zshrc.sh
+            clear
+            fastfetch
+          '';
+          ".profile".text = ''
+            source /home/Teto/.nix-profile/etc/profile.d/hm-session-vars.sh
+            source /home/Teto/.pc/profile.d/personal-configs-profile.sh
+          '';
+          ".zprofile".text = ''
+            source /home/Teto/.profile
+          '';
         };
       };
 
@@ -740,32 +755,32 @@ in
 
             # Configuring the tray (default icon size is too big)
             tray = {
-              icon-size = 24;
-              spacing = 8;
+              icon-size = 18;
+              spacing = 5;
             };
 
             # PA (actually PW) config
             pulseaudio = {
               format = "{icon} {volume}% {bt}";
-              format-muted = "󰝟 {volume}% {bt}";
-              icons = [ "󰝟" "󰕿" "󰕾" ];
+              format-muted = "󰝟  {volume}% {bt}";
+              icons = [ "󰝟 " "󰕿 " "󰕾 " ];
               icon-bluetooth = "󰂯";
             };
 
             # CPU and RAM formats
-            cpu.format = " {load}%";
-            memory.format = " {}%";
+            cpu.format = "  {load}%";
+            memory.format = "  {}%";
 
             # Network
             network = {
               format = "{icon} {ifname}";
               format-wifi = "{signal} {ssid}";
               format-disconnected = "{icon}";
-              icon-wifi = "󰖩";
-              icon-ethernet = "󰈀";
-              icon-disconnected = "󰖪";
-              signal-icons = [ "󰤯" "󰤟" "󰤢" "󰤥" "󰤨" ];
-              format-alt = "↓{down} ↑{up}";
+              icon-wifi = "󰖩 ";
+              icon-ethernet = "󰈀 ";
+              icon-disconnected = "󰖪 ";
+              signal-icons = [ "󰤯 " "󰤟 " "󰤢 " "󰤥 " "󰤨 " ];
+              format-alt = "↓ {down} | ↑ {up}";
             };
           };
         };
