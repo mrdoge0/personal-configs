@@ -1,1 +1,57 @@
-{"modules-left":["workspaces","layout","window"],"modules-right":["tray","hideclients","network","pulseaudio","cpu","memory","clock#time"],"sys-interval":1}
+{
+  "cpu": {
+    "format": "  {load}%"
+  },
+  "custom/rofi-shutdown": {
+    "format": "󰐥",
+    "on-click": "env ~/.pc/bin/rofi-shutdown"
+  },
+  "memory": {
+    "format": "  {}%"
+  },
+  "modules-left": [
+    "workspaces",
+    "window"
+  ],
+  "modules-right": [
+    "tray",
+    "hideclients",
+    "network",
+    "pulseaudio",
+    "cpu",
+    "memory",
+    "clock#time",
+    "custom/rofi-shutdown"
+  ],
+  "network": {
+    "format": "{icon} {ifname}",
+    "format-alt": "↓ {down} | ↑ {up}",
+    "format-disconnected": "{icon}",
+    "format-wifi": "{signal} {ssid}",
+    "icon-disconnected": "󰖪 ",
+    "icon-ethernet": "󰈀 ",
+    "icon-wifi": "󰖩 ",
+    "signal-icons": [
+      "󰤯 ",
+      "󰤟 ",
+      "󰤢 ",
+      "󰤥 ",
+      "󰤨 "
+    ]
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}% {bt}",
+    "format-muted": "󰝟  {volume}% {bt}",
+    "icon-bluetooth": "󰂯",
+    "icons": [
+      "󰝟 ",
+      "󰕿 ",
+      "󰕾 "
+    ]
+  },
+  "sys-interval": 1,
+  "tray": {
+    "icon-size": 18,
+    "spacing": 5
+  }
+}
