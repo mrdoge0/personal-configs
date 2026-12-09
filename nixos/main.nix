@@ -869,6 +869,7 @@ in
         # System info tools
         cpu-x
         furmark
+        hardinfo2
         kdiskmark
         waycheck
 
