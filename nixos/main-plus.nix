@@ -140,5 +140,8 @@ in
       url = "https://raw.githubusercontent.com/mrdoge0/personal-configs/refs/heads/main/gentoo/patches/games-util/mangohud/mangohud-0.8.4-ram_text-vram_text.patch";
       hash = "sha256-4fVzyc+VaWH3NvistZPP5UsetSth2RbIn2pkr25QuA0=";
     } ) ]; } ) )
+
+    # UMU Launcher (it's a depepndency of LarpCity)
+    umu-launcher
   ];
 }
