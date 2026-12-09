@@ -949,6 +949,7 @@ in
       libsForQt5.qtstyleplugin-kvantum
 
       # Wine
+      winetricks
       wineWow64Packages.stagingFull
 
       # Themes
