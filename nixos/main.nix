@@ -262,6 +262,12 @@ in
           appId = "io.github.josephmawa.Gauge";
           origin = "flathub";
         }
+
+        # Pardus Pen
+        {
+          appId = "tr.org.pardus.pen";
+          origin = "flathub";
+        }
       ];
     };
 
