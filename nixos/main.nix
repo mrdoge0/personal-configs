@@ -698,7 +698,7 @@ in
       };
 
       # Explicitly set-up dconf options
-      dconf.settings = 
+      dconf.settings = {
         # Declaratively set up the theming-related dconf vars
         "org/gnome/desktop/interface" = {
           color-scheme = "prefer-dark";
