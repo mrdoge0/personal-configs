@@ -219,8 +219,20 @@ in
     };
 
     # F(l)atpak
-    flatpak = {
+    flatpak = 
+      # Enable it
       enable = true;
+
+      # Overrides
+      overrides.settings = {
+        # Global
+        global = {
+          # Environment in order to fix theming
+          Environment = {
+            GTK_APPLICATION_PREFER_DARK_THEME = "1";
+          };
+        };
+      };
 
       # Remotes (nix-flatpak)
       remotes = lib.mkOptionDefault [
