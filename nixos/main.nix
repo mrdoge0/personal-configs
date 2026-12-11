@@ -697,7 +697,7 @@ in
           color-scheme = "prefer-dark";
           gtk-theme    = "adw-gtk3-dark";
           icon-theme   = "MoreWaita";
-          font-name    = "Geist 11;
+          font-name    = "Geist 11";
         };
       };
 
@@ -715,7 +715,7 @@ in
           enable = true;
 
           # Languages
-          languagePacks = [ "tr-TR" "en-US" ];
+          languagePacks = [ "tr" "en-US" ];
 
           # Main settings
           settings = {
