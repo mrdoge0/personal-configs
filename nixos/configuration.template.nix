@@ -29,7 +29,7 @@ in
     ./hardware-configuration.nix
 
     # Repo:     Generic full target
-    "${personal-configs}/nixos/inherit-me/system-full-generic-english.nix"
+    "${personal-configs}/nixos/import-me/system-full-generic-english.nix"
   ];
 
   # Declare the password
