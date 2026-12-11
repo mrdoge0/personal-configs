@@ -104,7 +104,8 @@ in
 
       # A few more packages for Teto
       packages = with pkgs; [
-        # Gaming time (*little* more intensive)
+        # Epic Games (both popular launchers)
+        epic-games-launcher
         heroic
 
         # Distrobox
