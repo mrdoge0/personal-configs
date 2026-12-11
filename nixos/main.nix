@@ -729,66 +729,7 @@ in
         # MangoBar
         mangobar = {
           enable = true;
-
-          # Settings
-          settings = {
-            # Interval
-            sys-interval = 1;
-
-            # Modules on left
-            modules-left = [
-              "workspaces"
-              "window"
-            ];
-
-            # Modules on right
-            modules-right = [
-              "tray"
-              "hideclients"
-              "network"
-              "pulseaudio"
-              "cpu"
-              "memory"
-              "clock#time"
-              "custom/rofi-shutdown"
-            ];
-
-            # Define the shutdown button
-            "custom/rofi-shutdown" = {
-              format = "󰐥";
-              on-click = "env ~/.pc/bin/rofi-shutdown";
-            };
-
-            # Configuring the tray (default icon size is too big)
-            tray = {
-              icon-size = 18;
-              spacing = 5;
-            };
-
-            # PA (actually PW) config
-            pulseaudio = {
-              format = "{icon} {volume}% {bt}";
-              format-muted = "󰝟  {volume}% {bt}";
-              icons = [ "󰝟 " "󰕿 " "󰕾 " ];
-              icon-bluetooth = "󰂯";
-            };
-
-            # CPU and RAM formats
-            cpu.format = "  {usage}%";
-            memory.format = "  {}%";
-
-            # Network
-            network = {
-              format = "{icon} {ifname}";
-              format-wifi = "{signal} {ssid}";
-              format-disconnected = "{icon}";
-              icon-wifi = "󰖩 ";
-              icon-ethernet = "󰈀 ";
-              icon-disconnected = "󰖪 ";
-              signal-icons = [ "󰤯 " "󰤟 " "󰤢 " "󰤥 " "󰤨 " ];
-              format-alt = "↓ {down} | ↑ {up}";
-            };
-          };
+          configFile = "~/.pc/mangobar/config.jsonc";
         };
       };
     };
