@@ -337,17 +337,13 @@ in
       terminal = "kitty";
     };
 
-    # Chromium
+    # Config for Chromium-based browsers
     chromium = {
-      # I feel like vanilla Chromium today
+      # Main config
       enable = true;
 
       # Let's declare the essential settings
       extraOpts = {
-        # Pretty core privacy stuff
-        "BrowserSignin" = "0";
-        "SyncDisabled" = true;
-
         # Thanks, I use a dedicated password manager
         "PasswordManagerEnabled" = false;
 
@@ -360,68 +356,12 @@ in
 
         # PWAs
         "WebAppInstallForceList" = [
-          # Proton Pass
-          {
-            "custom_name" = "Proton Pass";
-            "create_desktop_shortcut" = true;
-            "default_launch_container" = "window";
-            "url" = "https://pass.proton.me";
-          }
-
-          # Proton Mail
-          {
-            "custom_name" = "Proton Mail";
-            "create_desktop_shortcut" = true;
-            "default_launch_container" = "window";
-            "url" = "https://mail.proton.me";
-          }
-
-          # Proton Calendar
-          {
-            "custom_name" = "Proton Calendar";
-            "create_desktop_shortcut" = true;
-            "default_launch_container" = "window";
-            "url" = "https://calendar.proton.me";
-          }
-
-          # Proton Drive
-          {
-            "custom_name" = "Proton Drive";
-            "create_desktop_shortcut" = true;
-            "default_launch_container" = "window";
-            "url" = "https://drive.proton.me";
-          }
-
-          # Mistral Vibe
-          {
-            "custom_name" = "Mistral Vibe";
-            "create_desktop_shortcut" = true;
-            "default_launch_container" = "window";
-            "url" = "https://chat.mistral.ai";
-          }
-
-          # Reddit
-          {
-            "custom_name" = "Reddit";
-            "create_desktop_shortcut" = true;
-            "default_launch_container" = "window";
-            "url" = "https://reddit.com";
-          }
-
           # YouTube
           {
             "custom_name" = "YouTube";
             "create_desktop_shortcut" = true;
             "default_launch_container" = "window";
-            "url" = "https://youtube.com";
-          }
-
-          # GutHib
-          {
-            "custom_name" = "GitHub";
-            "create_desktop_shortcut" = true;
-            "default_launch_container" = "window";
-            "url" = "https://github.com";
+            "url" = "https://www.youtube.com";
           }
         ];
       };
@@ -953,9 +893,6 @@ in
       loupe
       nautilus
       zenity
-
-      # Chromium
-      chromium
 
       # Qt customization
       kdePackages.qt6ct
