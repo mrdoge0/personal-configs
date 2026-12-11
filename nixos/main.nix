@@ -703,7 +703,7 @@ in
           # Symlink time
           ".config/fastfetch".source              = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/fastfetch/nixos-mangowm";
           ".config/mango".source                  = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mango";
-          ".config/mangobar/style.css".source     = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar/style.css";
+          ".config/mangobar".source               = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar";
           ".config/MangoHud/MangoHud.conf".source = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
           ".config/rofi".source                   = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/rofi";
           ".config/swaync".source                 = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/swaync";
@@ -727,10 +727,7 @@ in
       # Services
       services = {
         # MangoBar
-        mangobar = {
-          enable = true;
-          configFile = "~/.pc/mangobar/config.jsonc";
-        };
+        mangobar.enable = true;
       };
 
       # Programs
