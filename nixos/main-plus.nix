@@ -8,20 +8,7 @@
   ...
 }:
 
-# Fetch more external stuff
-let
-  # Hyper Simple Flakes Collection
-  hypersimple-flakes-collection = builtins.getFlake "path:${toString ./.}/..";
-in
-
 {
-  # Imports
-  imports = [
-    # Flake: Hyper Simple Flakes Collection
-    #   (a collection of vibecoded flakes)
-    hypersimple-flakes-collection.nixosModules.default
-  ];
-
   # Services
   services = {
     # Guest rule for SSH
@@ -67,12 +54,6 @@ in
         wlrobs
         obs-vaapi
       ];
-    };
-
-    # Legacy Launcher (my favorite pirated Minecraft launcher)
-    legacy-launcher = {
-      enable = true;
-      javaPackage = pkgs.temurin-jre-bin-25;
     };
   };
 
