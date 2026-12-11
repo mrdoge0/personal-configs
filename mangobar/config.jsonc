@@ -1,6 +1,6 @@
 {
   "cpu": {
-    "format": "  {load}%"
+    "format": "  {usage}%"
   },
   "custom/rofi-shutdown": {
     "format": "󰐥",
