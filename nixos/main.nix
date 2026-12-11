@@ -661,6 +661,31 @@ in
           ".zprofile".text = ''
             source /home/Teto/.profile
           '';
+          ".config/gtk-3.0/settings.ini".text = ''
+            [Settings]
+            gtk-theme-name=adw-gtk3-dark
+            gtk-icon-theme-name=MoreWaita
+            gtk-application-prefer-dark-theme=true
+            gtk-font-name=Geist 11
+          '';
+          ".config/gtk-4.0/settings.ini".text = ''
+            [Settings]
+            gtk-theme-name=adw-gtk3-dark
+            gtk-icon-theme-name=MoreWaita
+            gtk-application-prefer-dark-theme=true
+            gtk-font-name=Geist 11
+          '';
+        };
+      };
+
+      # Explicitly set-up dconf options
+      dconf.settings = 
+        # Declaratively set up the theming-related dconf vars
+        "org/gnome/desktop/interface" = {
+          color-scheme = "prefer-dark";
+          gtk-theme    = "adw-gtk3-dark";
+          icon-theme   = "MoreWaita";
+          font-name    = "Geist 11;
         };
       };
 
