@@ -732,6 +732,81 @@ in
           configFile = "~/.pc/mangobar/config.jsonc";
         };
       };
+
+      # Programs
+      programs = {
+        # LibreWolf
+        librewolf = {
+          # Use LibreWolf config from HM
+          enable = true;
+
+          # Languages
+          languagePacks = [ "tr-TR" "en-US" ];
+
+          # Main settings
+          settings = {
+            "webgl.disabled" = false;
+            "privacy.resistFingerprinting" = false;
+            "privacy.clearOnShutdown.history" = false;
+            "privacy.clearOnShutdown.cookies" = false;
+            "network.cookie.lifetimePolicy" = 0;
+          };
+
+          # Policies
+          policies = {
+            # Extensions to install
+            ExtensionSettings = {
+              # uBlock Origin
+              "uBlock0@raymondhill.net" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
+                installation_mode = "force_installed";
+              };
+
+              # Return YT Dislike
+              "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/return-youtube-dislikes/latest.xpi";
+                installation_mode = "force_installed";
+              };
+
+              # SponsorBlock for YT
+              "sponsorBlocker@ajay.app" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/sponsorblock/latest.xpi";
+                installation_mode = "force_installed";
+              };
+
+              # Unpaywall
+              "{f209234a-76f0-4735-9920-eb62507a54cd}" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/unpaywall/latest.xpi";
+                installation_mode = "force_installed";
+              };
+
+              # Unpaywall
+              "addon@darkreader.org" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi";
+                installation_mode = "force_installed";
+              };
+
+              # YT Auto Dub Disabler
+              "yt-autodub-disabler@public-release" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/youtube-auto-dub-disabler/latest.xpi";
+                installation_mode = "force_installed";
+              };
+
+              # Startpage
+              "{20fc2e06-e3e4-4b2b-812b-ab431220cada}" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/startpage-private-search/latest.xpi";
+                installation_mode = "force_installed";
+              };
+
+              # SlopMute for YT
+              "slopmute@slopmute.com" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/slopmute-ai-slop-blocker/latest.xpi";
+                installation_mode = "force_installed";
+              };
+            };
+          };
+        };
+      };
     };
   };
 
@@ -780,7 +855,8 @@ in
         e2fsprogs
         erofs-utils
 
-        # Tor Browser
+        # Browsers
+        librewolf
         tor-browser
 
         # Obsidian
