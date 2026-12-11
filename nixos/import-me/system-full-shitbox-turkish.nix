@@ -13,14 +13,8 @@
 {
   # IMPORTS
   imports = [
-    # Internal: main
-    ( toString ./. + "/../main.nix" )
-
-    # Internal: main plus
-    ( toString ./. + "/../main-plus.nix" )
-
-    # Internal: Turkish locale
-    ( toString ./. + "/../locale-turkish.nix" )
+    # Internal: generic turkish target
+    ( toString ./. + "/system-full-generic-turkish.nix" )
 
     # Internal: Treble for Shitbox
     ( toString ./. + "/../treble-shitbox.nix" )
