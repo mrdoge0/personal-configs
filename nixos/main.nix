@@ -774,7 +774,7 @@ in
             };
 
             # CPU and RAM formats
-            cpu.format = "  {load}%";
+            cpu.format = "  {usage}%";
             memory.format = "  {}%";
 
             # Network
