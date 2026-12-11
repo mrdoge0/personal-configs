@@ -112,6 +112,12 @@
 
       # OPSEC level: non-existent (/s)
       password = "1234";
+
+      # Packages
+      packages = with pkgs; [
+        # Chrome
+        google-chrome
+      ];
     };
   };
 
