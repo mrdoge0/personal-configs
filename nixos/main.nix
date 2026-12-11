@@ -202,8 +202,15 @@ in
     displayManager.sddm = {
       enable = true;
       wayland.enable = true;
-      extraPackages = [ pkgs.catppuccin-sddm ];
+      extraPackages = with pkgs; [
+        catppuccin-sddm
+        bibata-cursors
+      ];
       theme = "catppuccin-mocha-mauve";
+      settings.Theme = {
+        CursorTheme = "Bibata-Modern-Classic";
+        CursorSize = 36;
+      };
     };
 
     # Pipewire
