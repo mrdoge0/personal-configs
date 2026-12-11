@@ -226,7 +226,7 @@ in
     };
 
     # F(l)atpak
-    flatpak = 
+    flatpak = {
       # Enable it
       enable = true;
 
