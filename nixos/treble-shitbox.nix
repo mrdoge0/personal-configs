@@ -42,6 +42,9 @@
     # Internal: Full btrfs support
     ( toString ./. + "/treble-imports/btrfs-common.nix" )
 
+    # Internal: Full memory info for DDR4 platforms
+    ( toString ./. + "/treble-imports/ddr4-common.nix" )
+
     # Internal: Intel Alchemist dGPU (and it will import FWUPD as well)
     ( toString ./. + "/treble-imports/dgpu-intel-alchemist-common.nix" )
 
