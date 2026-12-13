@@ -31,9 +31,6 @@ let
 
   # Fetch the home-git-clone HM Flake
   home-git-clone = builtins.getFlake "github:rytswd/home-git-clone/main";
-
-  # Fetch adw-gimp3 (as a repo since it's flake is borked)
-  adw-gimp3 = builtins.fetchGit { url = "https://github.com/dp0sk/adw-gimp3"; };
 in
 
 {
@@ -672,7 +669,6 @@ in
           ".config/MangoHud/MangoHud.conf".source    = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
           ".config/rofi".source                      = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/rofi";
           ".config/swaync".source                    = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/swaync";
-          ".config/GIMP/3.0/themes/adw-gimp3".source = "${adw-gimp3}/adw-gimp3";
 
           # Dumb terminal time
           ".zshrc".text = ''
