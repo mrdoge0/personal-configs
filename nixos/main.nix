@@ -31,6 +31,9 @@ let
 
   # Fetch the home-git-clone HM Flake
   home-git-clone = builtins.getFlake "github:rytswd/home-git-clone/main";
+
+  # Fetch the flake for adw-gimp3
+  adw-gimp3 = builtins.getFlake "github:dp0sk/adw-gimp3";
 in
 
 {
@@ -41,6 +44,9 @@ in
 
     # External: Home Manager
     (import "${home-manager}/nixos")
+
+    # Flake: adw-gimp3
+    adw-gimp3.nixosModules.default
   ];
 
   # Core Nix PM config
@@ -878,7 +884,7 @@ in
         waycheck
 
         # Productive programs
-        gimp-with-plugins
+        #gimp-with-plugins
         krita
 
         # Discord
