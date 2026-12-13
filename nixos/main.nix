@@ -32,8 +32,8 @@ let
   # Fetch the home-git-clone HM Flake
   home-git-clone = builtins.getFlake "github:rytswd/home-git-clone/main";
 
-  # Fetch the flake for adw-gimp3
-  adw-gimp3 = builtins.getFlake "github:dp0sk/adw-gimp3";
+  # Fetch adw-gimp3 (as a repo since it's flake is borked)
+  adw-gimp3 = builtins.fetchGit { url = "https://github.com/dp0sk/adw-gimp3"; };
 in
 
 {
@@ -44,9 +44,6 @@ in
 
     # External: Home Manager
     (import "${home-manager}/nixos")
-
-    # Flake: adw-gimp3
-    adw-gimp3.nixosModules.default
   ];
 
   # Core Nix PM config
@@ -669,12 +666,13 @@ in
         # Required dotfile symlinks from the repo and dumb terminals
         file = {
           # Symlink time
-          ".config/fastfetch".source              = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/fastfetch/nixos-mangowm";
-          ".config/mango".source                  = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mango";
-          ".config/mangobar".source               = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar";
-          ".config/MangoHud/MangoHud.conf".source = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
-          ".config/rofi".source                   = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/rofi";
-          ".config/swaync".source                 = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/swaync";
+          ".config/fastfetch".source                 = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/fastfetch/nixos-mangowm";
+          ".config/mango".source                     = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mango";
+          ".config/mangobar".source                  = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar";
+          ".config/MangoHud/MangoHud.conf".source    = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
+          ".config/rofi".source                      = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/rofi";
+          ".config/swaync".source                    = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/swaync";
+          ".config/GIMP/3.0/themes/adw-gimp3".source = "${adw-gimp3}/adw-gimp3";
 
           # Dumb terminal time
           ".zshrc".text = ''
@@ -887,7 +885,7 @@ in
         waycheck
 
         # Productive programs
-        #gimp-with-plugins
+        gimp-with-plugins
         krita
 
         # Discord
