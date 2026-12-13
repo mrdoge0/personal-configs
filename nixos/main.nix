@@ -971,6 +971,9 @@ in
 
       # Switcheroo
       switcheroo
+
+      # Minesweeper
+      kdePackages.kmines
     ];
   };
 }
