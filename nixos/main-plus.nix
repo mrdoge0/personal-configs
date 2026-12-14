@@ -99,6 +99,10 @@
 
         # Kdenlive
         kdePackages.kdenlive
+
+        # Game development
+        godot
+        unityhub
       ];
     };
 
