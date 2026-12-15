@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Custom Swaylock script
 
+# Source shell-common
+source "$(dirname ${0}:A)/../libexec/shell-common.sh"
+
 # Gather the XDG user dirs
 source ${HOME}/.config/user-dirs.dirs
 
@@ -51,7 +54,7 @@ Variables:
 EOF
     exit 0;;
   '--mkconfig'|-M)
-    [ -f "${MCONF}" ] && echo 'Notice: overwriting the existing swaylock-custom.conf'
+    [ -f "${MCONF}" ] && m_print_warn 'Notice: overwriting the existing swaylock-custom.conf'
     tee "${MCONF}" <<EOF > /dev/null
 # Wallpaper
 WALLPAPER="${WALLPAPER}"
@@ -69,7 +72,7 @@ FONT_SIZE="${FONT_SIZE}"
 # Custom swaylock-plugin arguments to append
 CUSTOM_SWAYLOCK_ARGS="${CUSTOM_SWAYLOCK_ARGS}"
 EOF
-    echo "New config file is in ${MCONF}"
+    m_print_success "New config file is in ${MCONF}"
     exit 0;;
 esac
 
