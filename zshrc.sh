@@ -2,35 +2,9 @@
 ## ZSH CONFIG
 ## 
 
-# Set distro
-if [ -f '/system/build.prop' ]; then
-	# Android
-	SHDISTRO='Android'
-elif [ -d '/nix/store' ]; then
-	# NixOS
-	SHDISTRO='NixOS'
-elif [ -d '/System/Library' ]; then
-	# macOS
-	SHDISTRO='macOS'
-else
-	# Linux distros
-	case "$(grep '^ID=' /etc/os-release | tr -d "\"\'" | cut -d'=' -f2)" in
-		debian)    SHDISTRO='Debian'  ;;
-		arch)      SHDISTRO='Arch'    ;;
-		fedora)    SHDISTRO='Fedora'  ;;
-		ubuntu)    SHDISTRO='Ubuntu'  ;;
-		alpine)    SHDISTRO='Alpine'  ;;
-		void)      SHDISTRO='Void'    ;;
-		linuxmint) SHDISTRO='Mint'    ;;
-		cachyos)   SHDISTRO='CachyOS' ;;
-		gentoo)    SHDISTRO='Gentoo'  ;;
-		nobara)    SHDISTRO='Nobara'  ;;
-		antix)     SHDISTRO='antiX'   ;;
-		pardus)    SHDISTRO='Pardus'  ;;
-		*)         SHDISTRO='Unknown' ;;
-	esac
-fi
-export SHDISTRO
+# source shell-common
+export PERSONAL_CONFIGS="$(dirname ${0}:A)"
+source "${PERSONAL_CONFIGS}/libexec/shell-common.sh"
 
 # Fixup: Kitty on NixOS does not automatically enable shell integration by itself for some reason, so let's fix it.
 if [ "${SHDISTRO}" = 'NixOS' ] && [ ! -z "${KITTY_INSTALLATION_DIR}" ]; then
@@ -94,7 +68,7 @@ export FASTFETCH_COMMAND
 unset FASTFETCH_COMMAND_OVERRIDE
 
 # Add (personal configs dir)/bin to PATH
-export PATH="${PATH}:$(dirname ${0}:A)/bin"
+export PATH="${PATH}:${PERSONAL_CONFIGS}/bin"
 
 # Replace ls with lsd if possible
 if which 'lsd' > /dev/null; then
@@ -186,7 +160,7 @@ case ${SHDISTRO} in
 										alias vinixhw='sudo nvim /etc/nixos/hardware-configuration.nix'
 										;;
 	Android)							# Termux
-										export TX11_LAUNCHER_COMMAND="source $(dirname ${0}:A)/libexec/termux-xfce.sh"
+										export TX11_LAUNCHER_COMMAND="source ${PERSONAL_CONFIGS}/libexec/termux-xfce.sh"
 										alias aptup='pkg upgrade && apt autoremove'
 										alias aptin='pkg install'
 										alias termux-xfce="${TX11_LAUNCHER_COMMAND}"
