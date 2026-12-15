@@ -1,33 +1,8 @@
 #!/usr/bin/env bash
 # The ultimate updater script
 
-# Common function: print a header
-m_print_header() {
-	VBORDER="$(printf '%*s' "$(( ${#1} + 4 ))" | tr ' ' '#')"
-	echo "${VBORDER}"
-	echo "# ${1} #"
-	echo "${VBORDER}"
-	return 0
-}
-
-# Common function: execute cmd
-m_exec_cmd() {
-	echo " > ${1}"
-	eval ${1}
-	EX=${?}
-	case ${EX} in
-		0) echo ' + Success!'
-		   echo ''
-		   return 0;;
-	   	*) if [ "${2}" == '--no-exit-if-fail' ]; then
-			echo " ! Command '${1}': FAILED (Exit code ${EX})"
-			return 1
-		   else
-			m_print_header "Command '${1}': FAILED (Exit code ${EX})"
-		   	exit ${EX}
-		   fi;;
-   	esac
-}
+# Source the shell-common.sh
+source "$(dirname ${0}:A)/../libexec/shell-common.sh"
 
 # Common function: get generic string
 m_get_str() {
@@ -38,36 +13,6 @@ m_get_str() {
 		*)   echo "UNKNOWN (modifier str: '${2}')";;
 	esac
 }
-
-# Set distro
-if [ -f '/system/build.prop' ]; then
-	# Android
-	SHDISTRO='Android'
-elif [ -d '/nix/store' ]; then
-	# NixOS
-	SHDISTRO='NixOS'
-elif [ -d '/System/Library' ]; then
-	# macOS
-	SHDISTRO='macOS'
-else
-	# Linux distros
-	case "$(grep '^ID=' /etc/os-release | tr -d "\"\'" | cut -d'=' -f2)" in
-		debian)    SHDISTRO='Debian'  ;;
-		arch)      SHDISTRO='Arch'    ;;
-		fedora)    SHDISTRO='Fedora'  ;;
-		ubuntu)    SHDISTRO='Ubuntu'  ;;
-		alpine)    SHDISTRO='Alpine'  ;;
-		void)      SHDISTRO='Void'    ;;
-		linuxmint) SHDISTRO='Mint'    ;;
-		cachyos)   SHDISTRO='CachyOS' ;;
-		gentoo)    SHDISTRO='Gentoo'  ;;
-		nobara)    SHDISTRO='Nobara'  ;;
-		antix)     SHDISTRO='antiX'   ;;
-		pardus)    SHDISTRO='Pardus'  ;;
-		*)         SHDISTRO='Unknown' ;;
-	esac
-fi
-
 
 # PM action: APT
 m_apt_action() {
@@ -111,10 +56,10 @@ m_pacman_action() {
 m_portage_action() {
 	m_print_header "$(m_get_str 'upd' 'Portage') (Attempt 1/3)"
 	if ! m_exec_cmd 'sudo emaint -a sync' --no-exit-if-fail; then
-		m_print_header 'Okay, we may be unlucky this time. Trying again.'
+		m_print_info 'Okay, we may be unlucky this time. Trying again.'
 		m_print_header "$(m_get_str 'upd' 'Portage') (Attempt 2/3)"
 		if ! m_exec_cmd 'sudo emaint -a sync' --no-exit-if-fail; then
-			m_print_header 'Okay, emaint is starting to piss me off. Trying once more.'
+			m_print_info 'Okay, emaint is starting to piss me off. Trying once more.'
 			m_print_header "$(m_get_str 'upd' 'Portage') (Attempt 3/3)"
 			m_exec_cmd 'sudo emaint -a sync'
 		fi
@@ -215,8 +160,8 @@ m_personalconf_action() {
 		m_exec_cmd "chmod +x $(realpath ${F})"
 	done
 
-	[ "$(cat ./zshrc.sh)" != "${OZRC}" ] && echo " - Notice: zshrc has been changed, recommended to reopen the shells."
-	${ISNIXOS} && [ "$(cat ./nixos/*.nix)" != "${ONIX}" ] && echo " - Notice: NixOS configs have been changed, recommended to rebuild your system."
+	[ "$(cat ./zshrc.sh)" != "${OZRC}" ] && m_print_info "Notice: zshrc has been changed, recommended to reopen the shells."
+	${ISNIXOS} && [ "$(cat ./nixos/*.nix)" != "${ONIX}" ] && m_print_info "Notice: NixOS configs have been changed, recommended to rebuild your system."
 
 	cd "${OPWD}"
 
@@ -242,7 +187,7 @@ if [ ! -z "${1}" ]; then
 		termux)    m_termux_action;;
 		flatpak)   m_flatpak_action;;
 		snap)      m_snap_action;;
-		*)         m_print_header 'Action ERROR: Invalid action.'
+		*)         m_print_warn 'Action ERROR: Invalid action.'
 		           exit 1;;
 	esac
 else
@@ -258,7 +203,7 @@ else
 		Void)                            m_xbps_action;;
 		NixOS)                           m_nixos_action;;
 		Android)                         m_termux_action;;
-		Fedora|Nobara|openSUSE|*)        m_print_header 'PM action ERROR: Not implemented yet for your distro';;
+		Fedora|Nobara|openSUSE|*)        m_print_warn 'PM action ERROR: Not implemented yet for your distro';;
 	esac
 
 	# Trigger flatpak action
@@ -269,6 +214,6 @@ else
 fi
 
 # Exit
-m_print_header 'Done, enjoy.'
+m_print_success 'Done, enjoy.'
 exit 0
 
