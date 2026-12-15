@@ -261,33 +261,39 @@ in
 
       # Explicitly installed packages (nix-flatpak)
       packages = [
-        # Flatseal
+        # Flatseal (permission manager)
         {
           appId = "com.github.tchx84.Flatseal";
           origin = "flathub";
         }
 
-        # Metrolist
+        # Metrolist (YTM client)
         {
           appId = "com.metrolist.desktop";
           origin = "flatpark";
         }
 
-        # FDM
+        # FDM (torrent client and IDM alternative)
         {
           appId = "org.freedownloadmanager.Manager";
           origin = "flathub";
         }
 
-        # Gauge
+        # Gauge (unit converter)
         {
           appId = "io.github.josephmawa.Gauge";
           origin = "flathub";
         }
 
-        # Pardus Pen
+        # Pardus Pen (on-screen pen)
         {
           appId = "tr.org.pardus.pen";
+          origin = "flathub";
+        }
+
+        # Nucleus (periodic table app)
+        {
+          appId = "page.codeberg.lo_vely.Nucleus";
           origin = "flathub";
         }
       ];
@@ -744,36 +750,42 @@ in
               "uBlock0@raymondhill.net" = {
                 install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
                 installation_mode = "force_installed";
+                private_browsing = true;
               };
 
               # Return YT Dislike
               "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" = {
                 install_url = "https://addons.mozilla.org/firefox/downloads/latest/return-youtube-dislikes/latest.xpi";
                 installation_mode = "force_installed";
+                private_browsing = true;
               };
 
               # SponsorBlock for YT
               "sponsorBlocker@ajay.app" = {
                 install_url = "https://addons.mozilla.org/firefox/downloads/latest/sponsorblock/latest.xpi";
                 installation_mode = "force_installed";
+                private_browsing = true;
               };
 
               # Unpaywall
               "{f209234a-76f0-4735-9920-eb62507a54cd}" = {
                 install_url = "https://addons.mozilla.org/firefox/downloads/latest/unpaywall/latest.xpi";
                 installation_mode = "force_installed";
+                private_browsing = true;
               };
 
-              # Unpaywall
+              # Dark Reader
               "addon@darkreader.org" = {
                 install_url = "https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi";
                 installation_mode = "force_installed";
+                private_browsing = true;
               };
 
               # YT Auto Dub Disabler
               "yt-autodub-disabler@public-release" = {
                 install_url = "https://addons.mozilla.org/firefox/downloads/latest/youtube-auto-dub-disabler/latest.xpi";
                 installation_mode = "force_installed";
+                private_browsing = true;
               };
 
               # Startpage
@@ -791,6 +803,12 @@ in
               # Proton Pass
               "78272b6fa58f4a1abaac99321d503a20@proton.me" = {
                 install_url = "https://addons.mozilla.org/firefox/downloads/latest/proton-pass/latest.xpi";
+                installation_mode = "force_installed";
+              };
+
+              # Firefox Color
+              "FirefoxColor@mozilla.com" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/firefox-color/latest.xpi";
                 installation_mode = "force_installed";
               };
             };
@@ -829,6 +847,7 @@ in
       packages = with pkgs; [
         # Terminal programs
         binutils
+        dmidecode
         mesa-demos
         nerdfetch
         nixfmt
@@ -929,6 +948,7 @@ in
       # Tiling WM Plugins and Kitty terminal
       grim
       kitty
+      matugen
       pavucontrol
       rofi
       slurp
