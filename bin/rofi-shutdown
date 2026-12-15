@@ -96,8 +96,8 @@ case ${M_DIAG} in
 			fi;;
 	${M_LOGOUT})	# Logout
 			case ${DESKTOP_SESSION} in
-				mango)		m_exec_cmd 'mmsg dispatch quit' --exit-if-fail
-				sway)		m_exec_cmd 'swaymsg quit' --exit-if-fail
+				mango)		m_exec_cmd 'mmsg dispatch quit' --exit-if-fail;;
+				sway)		m_exec_cmd 'swaymsg quit' --exit-if-fail;;
 				*)		m_print_warn 'Logout function not implemented yet for your DE/WM.'
 						zenity --error --text 'Logout function not inplemented yet for your DE/WM.'
 						exit 50;;
