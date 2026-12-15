@@ -1,38 +1,42 @@
 #!/usr/bin/env bash
 # The ultimate Rofi-based shutdown menu for tiling WM setups
 
+# Source shell-common
+PERSONAL_CONFIGS="$(dirname ${0}:A)/.."
+source "${PERSONAL_CONFIGS}/libexec/shell-common.sh"
+
 # Have ~/.pc/bin in PATH
 # since zshrc normally supplies that path, it wont normally be in bash-based scripts
-PATH="${PATH}:${HOME}/.pc/bin"
-echo " - Using PATH: ${PATH}"
+PATH="${PATH}:${PERSONAL_CONFIGS}/bin"
+m_print_info "Using PATH: ${PATH}"
 
 # Sanity checks
-echo ' - Checking for rofi (required dep)...'
+m_print_info 'Checking for rofi (required dep)...'
 if which rofi > /dev/null 2> /dev/null; then
-	echo '  + Success'
+	m_print_success 'Success'
 else
-	echo '  ! Rofi is not installed. Rofi is essential for this script. Please install Rofi and try again.'
+	m_print_warn 'Rofi is not installed. Rofi is essential for this script. Please install Rofi and try again.'
 	exit 3
 fi
-echo ' - Checking for zenity (optional dep)...'
+m_print_info 'Checking for zenity (optional dep)...'
 if which zenity > /dev/null 2> /dev/null; then
-	echo '  + Success'
+	m_print_success 'Success'
 else
-	echo '  ! Zenity is not installed. Error messages will not be graphical.'
+	m_print_warn 'Zenity is not installed. Error messages will not be graphical.'
 fi
-echo ' - Checking for swaylock-plugin (optional dep)...'
+m_print_info 'Checking for swaylock-plugin (optional dep)...'
 if which swaylock-plugin > /dev/null 2> /dev/null; then
-	echo '  + Success'
-	echo ' - Checking for swaylock-custom script (optional dep)...'
+	m_print_success 'Success'
+	m_print_info 'Checking for swaylock-custom script (optional dep)...'
 	if which swaylock-custom > /dev/null 2> /dev/null; then
-		echo '  + Success'
+		m_print_success 'Success'
 		SWAYLOCK_USABLE='true'
 	else
-		echo '  ! SwayLock custom script is not installed. Screen locking function will not be usable.'
+		m_print_warn 'SwayLock custom script is not installed. Screen locking function will not be usable.'
 		SWAYLOCK_USABLE='false'
 	fi
 else
-	echo '  ! SwayLock is not installed. Screen locking function will not be usable.'
+	m_print_warn 'SwayLock is not installed. Screen locking function will not be usable.'
 	SWAYLOCK_USABLE='false'
 fi
 
@@ -55,58 +59,53 @@ case $(echo ${LANG} | cut -d'_' -f1) in
 esac
 
 # verbose
-echo " - String: M_TITLE = ${M_TITLE}"
-echo " - String: M_SHUTDOWN = ${M_SHUTDOWN}"
-echo " - String: M_REBOOT = ${M_REBOOT}"
-echo " - String: M_LOGOUT = ${M_LOGOUT}"
-echo " - String: M_LOCK = ${M_LOCK}"
+m_print_info "String: M_TITLE = ${M_TITLE}"
+m_print_info "String: M_SHUTDOWN = ${M_SHUTDOWN}"
+m_print_info "String: M_REBOOT = ${M_REBOOT}"
+m_print_info "String: M_LOGOUT = ${M_LOGOUT}"
+m_print_info "String: M_LOCK = ${M_LOCK}"
 
 # Run the menu
 M_DIAG_CMD="echo \"${M_SHUTDOWN}|${M_REBOOT}|${M_LOGOUT}|${M_LOCK}\" | rofi -sep \"|\" -dmenu -i -p \"${M_TITLE}\" -tokenize -disable-history"
 echo " > ${M_DIAG_CMD}"
 M_DIAG=$(eval ${M_DIAG_CMD})
-echo " - Dialog result: ${M_DIAG}"
+m_print_info "Dialog result: ${M_DIAG}"
 
 # Check if systemd or not (will be needed on shutdown and reboot)
 if [ -d /run/systemd/system ]; then
 	M_IS_SYSTEMD='true'
-	echo ' - OS uses systemd'
+	m_print_info 'OS uses systemd'
 else
 	M_IS_SYSTEMD='false'
-	echo ' - OS uses a non-systemd init'
+	m_print_info 'OS uses a non-systemd init'
 fi
 
 # Actions based on the choosen action
 case ${M_DIAG} in
 	${M_SHUTDOWN})	# Shutdown
 	        	if ${M_IS_SYSTEMD}; then
-				echo ' > systemctl poweroff'
-				systemctl poweroff || exit 50
+				m_exec_cmd 'systemctl poweroff' --exit-if-fail
 			else
-				echo ' > poweroff'
-				poweroff || exit 50
+				m_exec_cmd 'poweroff' --exit-if-fail
 			fi;;
 	${M_REBOOT})	# Reboot
 			if ${M_IS_SYSTEMD}; then
-				echo ' > systemctl reboot'
-				systemctl reboot || exit 50
+				m_exec_cmd 'systemctl reboot' --exit-if-fail
 			else
-				echo ' > reboot'
-				reboot || exit 50
+				m_exec_cmd 'reboot' --exit-if-fail
 			fi;;
 	${M_LOGOUT})	# Logout
 			case ${DESKTOP_SESSION} in
-				mango)		echo ' > mmsg dispatch quit' && mmsg dispatch quit || exit 50;;
-				sway)		echo ' > swaymsg quit' && swaymsg quit || exit 50;;
-				*)		echo ' ! Logout function not implemented yet for your DE/WM.'
+				mango)		m_exec_cmd 'mmsg dispatch quit' --exit-if-fail
+				sway)		m_exec_cmd 'swaymsg quit' --exit-if-fail
+				*)		m_print_warn 'Logout function not implemented yet for your DE/WM.'
 						zenity --error --text 'Logout function not inplemented yet for your DE/WM.'
 						exit 50;;
 			esac;;
 	${M_LOCK})	# Lock (will assume swaylock)
-			! ${SWAYLOCK_USABLE} && echo ' ! SwayLock is not usable.' && zenity --error --text 'SwayLock is not usable.' && exit 50
-			echo ' > swaylock-custom'
-			swaylock-custom || exit 50;;
+			! ${SWAYLOCK_USABLE} && m_print_warn 'SwayLock is not usable.' && zenity --error --text 'SwayLock is not usable.' && exit 50
+			m_exec_cmd 'swaylock-custom' --exit-if-fail
 	*)		# Nothing
-			echo ' - Nothing to choose, nothing to do.'
+			m_print_info 'Nothing to choose, nothing to do.'
 			exit 0;;
 esac
