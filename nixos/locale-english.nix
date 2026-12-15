@@ -16,15 +16,15 @@
 
     # just in case for any potential locale bug on an app
     extraLocaleSettings = {
-      LC_ADDRESS        = "en_TR.UTF-8";
-      LC_IDENTIFICATION = "en_TR.UTF-8";
-      LC_MEASUREMENT    = "en_TR.UTF-8";
-      LC_MONETARY       = "en_TR.UTF-8";
-      LC_NAME           = "en_TR.UTF-8";
-      LC_NUMERIC        = "en_TR.UTF-8";
-      LC_PAPER          = "en_TR.UTF-8";
-      LC_TELEPHONE      = "en_TR.UTF-8";
-      LC_TIME           = "en_TR.UTF-8";
+      LC_ADDRESS        = "en_US.UTF-8";
+      LC_IDENTIFICATION = "en_US.UTF-8";
+      LC_MEASUREMENT    = "en_US.UTF-8";
+      LC_MONETARY       = "en_US.UTF-8";
+      LC_NAME           = "en_US.UTF-8";
+      LC_NUMERIC        = "en_US.UTF-8";
+      LC_PAPER          = "en_US.UTF-8";
+      LC_TELEPHONE      = "en_US.UTF-8";
+      LC_TIME           = "en_US.UTF-8";
     };
   };
 
