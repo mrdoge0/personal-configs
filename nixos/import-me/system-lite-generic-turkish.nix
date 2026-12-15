@@ -15,9 +15,6 @@
     # Internal: main
     ( toString ./. + "/../main.nix" )
 
-    # Internal: main plus
-    ( toString ./. + "/../main-plus.nix" )
-
     # Internal: Turkish locale
     ( toString ./. + "/../locale-turkish.nix" )
   ];
