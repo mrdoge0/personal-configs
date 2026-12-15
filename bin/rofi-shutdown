@@ -104,7 +104,7 @@ case ${M_DIAG} in
 			esac;;
 	${M_LOCK})	# Lock (will assume swaylock)
 			! ${SWAYLOCK_USABLE} && m_print_warn 'SwayLock is not usable.' && zenity --error --text 'SwayLock is not usable.' && exit 50
-			m_exec_cmd 'swaylock-custom' --exit-if-fail
+			m_exec_cmd 'swaylock-custom' --exit-if-fail;;
 	*)		# Nothing
 			m_print_info 'Nothing to choose, nothing to do.'
 			exit 0;;
