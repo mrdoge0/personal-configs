@@ -685,6 +685,7 @@ in
         file = {
           # Symlink time
           ".config/fastfetch".source                 = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/fastfetch/nixos-mangowm";
+          ".config/kitty".source                     = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/kitty";
           ".config/mango".source                     = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mango";
           ".config/mangobar".source                  = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/mangobar";
           ".config/MangoHud/MangoHud.conf".source    = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
