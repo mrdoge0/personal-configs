@@ -10,21 +10,36 @@
 
 # Fetch external stuff
 let
+
+  ## NixOS config extensions
+
   # Fetch nix-flatpak
-  nix-flatpak = builtins.fetchGit { url = "https://github.com/gmodena/nix-flatpak"; };
+  nix-flatpak = builtins.fetchGit {
+    url = "https://github.com/gmodena/nix-flatpak";
+    ref = "main";
+  };
 
   # Fetch Home Manager
-  home-manager = builtins.fetchTarball "https://github.com/nix-community/home-manager/archive/master.tar.gz";
+  home-manager = builtins.fetchGit {
+    url = "https://github.com/nix-community/home-manager";
+    ref = "master";
+  };
+
+
+  ## Packages of older NixOS versions
 
   # Fetch NixOS 23.05
-  pkgs2305 =
-    import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-23.05.tar.gz")
-      { };
+  pkgs2305 = import (
+    builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-23.05.tar.gz"
+  ) { };
 
   # Fetch NixOS 26.05
-  pkgs2605 =
-    import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-26.05.tar.gz")
-      { };
+  pkgs2605 = import (
+    builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-26.05.tar.gz"
+  ) { };
+
+
+  ## Flakes
 
   # Fetch the MangoBar HM Flake
   mangobar = builtins.getFlake "github:mangowm/mangobar/main";
