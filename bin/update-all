@@ -17,13 +17,13 @@ m_get_str() {
 # PM action: APT
 m_apt_action() {
 	m_print_header "$(m_get_str 'upd' 'APT')"
-	m_exec_cmd 'sudo apt update'
+	m_exec_cmd 'sudo apt update' --exit-if-fail
 
 	m_print_header "$(m_get_str 'upg' 'APT')"
-	m_exec_cmd 'sudo apt full-upgrade'
+	m_exec_cmd 'sudo apt full-upgrade' --exit-if-fail
 
 	m_print_header "$(m_get_str 'cln' 'APT')"
-	m_exec_cmd 'sudo apt autoremove' --no-exit-if-fail
+	m_exec_cmd 'sudo apt autoremove'
 
 	return 0
 }
@@ -40,13 +40,13 @@ m_pacman_action() {
 		yay) m_print_header "$(m_get_str 'upg' 'Pacman and AUR')";;
 		*)   m_print_header "$(m_get_str 'upg' 'Pacman')";;
 	esac
-	m_exec_cmd "${UCMD} -Syu"
+	m_exec_cmd "${UCMD} -Syu" --exit-if-fail
 
 	case ${UCMD} in
 		yay) m_print_header "$(m_get_str 'cln' 'Pacman and AUR')";;
 		*)   m_print_header "$(m_get_str 'cln' 'Pacman')";;
 	esac
-	m_exec_cmd 'pacman -Qdtq | pacman -Rs -' --no-exit-if-fail
+	m_exec_cmd 'pacman -Qdtq | pacman -Rs -'
 
 	unset UCMD
 	return 0
@@ -55,21 +55,21 @@ m_pacman_action() {
 # PM action: Portage
 m_portage_action() {
 	m_print_header "$(m_get_str 'upd' 'Portage') (Attempt 1/3)"
-	if ! m_exec_cmd 'sudo emaint -a sync' --no-exit-if-fail; then
+	if ! m_exec_cmd 'sudo emaint -a sync'; then
 		m_print_info 'Okay, we may be unlucky this time. Trying again.'
 		m_print_header "$(m_get_str 'upd' 'Portage') (Attempt 2/3)"
-		if ! m_exec_cmd 'sudo emaint -a sync' --no-exit-if-fail; then
+		if ! m_exec_cmd 'sudo emaint -a sync'; then
 			m_print_info 'Okay, emaint is starting to piss me off. Trying once more.'
 			m_print_header "$(m_get_str 'upd' 'Portage') (Attempt 3/3)"
-			m_exec_cmd 'sudo emaint -a sync'
+			m_exec_cmd 'sudo emaint -a sync' --exit-if-fail
 		fi
 	fi
 
 	m_print_header "$(m_get_str 'upg' 'Portage')"
-	m_exec_cmd 'sudo emerge -avuDN --with-bdeps=y @world'
+	m_exec_cmd 'sudo emerge -avuDN --with-bdeps=y @world' --exit-if-fail
 
 	m_print_header "$(m_get_str 'cln' 'Portage')"
-	m_exec_cmd 'sudo emerge -a --depclean' --no-exit-if-fail
+	m_exec_cmd 'sudo emerge -a --depclean'
 
 	return 0
 }
@@ -77,10 +77,10 @@ m_portage_action() {
 # PM action: APK (Alpine)
 m_apk_action() {
 	m_print_header "$(m_get_str 'upd' 'APK')"
-	m_exec_cmd 'sudo apk update'
+	m_exec_cmd 'sudo apk update' --exit-if-fail
 
 	m_print_header "$(m_get_str 'upg' 'APK')"
-	m_exec_cmd 'sudo apk upgrade'
+	m_exec_cmd 'sudo apk upgrade' --exit-if-fail
 
 	return 0
 }
@@ -88,7 +88,7 @@ m_apk_action() {
 # PM action: XBPS
 m_xbps_action() {
 	m_print_header "$(m_get_str 'upg' 'XBPS')"
-	m_exec_cmd 'sudo xbps-install -Syu'
+	m_exec_cmd 'sudo xbps-install -Syu' --exit-if-fail
 
 	return 0
 }
@@ -96,10 +96,10 @@ m_xbps_action() {
 # PM action: Termux
 m_termux_action() {
 	m_print_header "$(m_get_str 'upg' 'Termux')"
-	m_exec_cmd 'pkg upgrade'
+	m_exec_cmd 'pkg upgrade' --exit-if-fail
 
 	m_print_header "$(m_get_str 'cln' 'Termux')"
-	m_exec_cmd 'apt autoremove' --no-exit-if-fail
+	m_exec_cmd 'apt autoremove' --exit-if-fail
 
 	return 0
 }
@@ -107,10 +107,10 @@ m_termux_action() {
 # PM action: NixOS
 m_nixos_action() {
 	m_print_header 'Cleaning old NixOS generations...'
-	m_exec_cmd 'sudo nix-collect-garbage -d' --no-exit-if-fail
+	m_exec_cmd 'sudo nix-collect-garbage -d'
 
 	m_print_header 'Updating to a new NixOS generation...'
-	m_exec_cmd 'sudo nixos-rebuild --upgrade switch'
+	m_exec_cmd 'sudo nixos-rebuild --upgrade switch' --exit-if-fail
 
 	return 0
 }
@@ -118,10 +118,10 @@ m_nixos_action() {
 # PM action: F(l)atpak
 m_flatpak_action() {
 	m_print_header "$(m_get_str 'upg' 'Flatpak')"
-	m_exec_cmd 'flatpak update'
+	m_exec_cmd 'flatpak update' --exit-if-fail
 
 	m_print_header "$(m_get_str 'cln' 'Flatpak')"
-	m_exec_cmd 'flatpak remove --unused' --no-exit-if-fail
+	m_exec_cmd 'flatpak remove --unused'
 
 	return 0
 }
@@ -129,8 +129,40 @@ m_flatpak_action() {
 # PM action: Snap (WIP)
 m_snap_action() {
 	m_print_header "$(m_get_str 'upg' 'Snap')"
-	m_exec_cmd 'sudo snap refresh'
+	m_exec_cmd 'sudo snap refresh' --exit-if-fail
 
+	return 0
+}
+
+# Misc action: FWUPD
+m_fwupd_action() {
+	m_print_header 'Refreshing the FWUPD metadata...'
+	m_exec_cmd 'sudo fwupdmgr refresh' --no-notice-if-fail
+	E=${?}
+	case ${E} in
+		0|2)
+			m_print_success 'Success!'
+			;;
+		*)
+			m_print_warn "Command 'sudo fwupdmgr refresh': FAILED (Exit code ${E})"
+			exit ${E}
+			;;
+	esac
+
+	m_print_header 'Updating the FWUPD-capable firmware...'
+	m_exec_cmd 'sudo fwupdmgr update' --no-notice-if-fail
+	E=${?}
+	case ${E} in
+		0|2)
+			m_print_success 'Success!'
+			;;
+		*)
+			m_print_warn "Command 'sudo fwupdmgr update': FAILED (Exit code ${E})"
+			exit ${E}
+			;;
+	esac
+
+	unset E
 	return 0
 }
 
@@ -142,7 +174,7 @@ m_personalconf_action() {
 	cd "${HOME}/.pc"
 
 	for F in bin/*; do
-		m_exec_cmd "chmod -x $(realpath ${F})"
+		m_exec_cmd "chmod -x $(realpath ${F})" --exit-if-fail
 	done
 
 	ISNIXOS='false'
@@ -154,10 +186,10 @@ m_personalconf_action() {
 	OZRC="$(cat ./zshrc.sh)"
 	${ISNIXOS} && ONIX="$(cat ./nixos/*.nix)"
 
-	m_exec_cmd 'git pull'
+	m_exec_cmd 'git pull' --exit-if-fail
 
 	for F in bin/*; do
-		m_exec_cmd "chmod +x $(realpath ${F})"
+		m_exec_cmd "chmod +x $(realpath ${F})" --exit-if-fail
 	done
 
 	[ "$(cat ./zshrc.sh)" != "${OZRC}" ] && m_print_info "Notice: zshrc has been changed, recommended to reopen the shells."
@@ -177,18 +209,43 @@ m_personalconf_action() {
 if [ ! -z "${1}" ]; then
 	# do accordingly
 	case ${1} in
-		conf|pc)   m_personalconf_action;;
-		apt)       m_apt_action;;
-		pacman|pm) m_pacman_action;;
-		portage|e) m_portage_action;;
-		apk|alp)   m_apk_action;;
-		xbps|void) m_xbps_action;;
-		nix|nixos) m_nixos_action;;
-		termux)    m_termux_action;;
-		flatpak)   m_flatpak_action;;
-		snap)      m_snap_action;;
-		*)         m_print_warn 'Action ERROR: Invalid action.'
-		           exit 1;;
+		conf|pc)
+			m_personalconf_action
+			;;
+		apt)
+			m_apt_action
+			;;
+		pacman|pm|pac)
+			m_pacman_action
+			;;
+		portage|e)
+			m_portage_action
+			;;
+		apk|alp|alpine)
+			m_apk_action
+			;;
+		xbps|void)
+			m_xbps_action
+			;;
+		nix|nixos)
+			m_nixos_action
+			;;
+		termux)
+			m_termux_action
+			;;
+		flatpak|flat)
+			m_flatpak_action
+			;;
+		snap)
+			m_snap_action
+			;;
+		fwupd|fw)
+			m_fwupd_action
+			;;
+		*)
+			m_print_warn 'Action ERROR: Invalid action.'
+			exit 1
+			;;
 	esac
 else
 	# Trigger personal confs actions
@@ -211,6 +268,9 @@ else
 
 	# Trigger Snap action
 	snap --version > /dev/null 2> /dev/null && m_snap_action
+
+	# Trigger FWUPD action
+	fwupdmgr --version > /dev/null 2> /dev/null && m_fwupd_action
 fi
 
 # Exit
