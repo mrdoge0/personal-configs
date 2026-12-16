@@ -70,7 +70,7 @@ m_exec_cmd() {
       ;;
 	  *)
       m_print_warn "Command '${1}': FAILED (Exit code ${EX})"
-      if [ "${2}" == '--exit-if-fail' ]; then
+      if [ "${2}" = '--exit-if-fail' ]; then
 		   	exit ${EX}
 		  else
 			  return ${EX}
