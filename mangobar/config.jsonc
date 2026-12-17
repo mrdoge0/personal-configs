@@ -3,7 +3,7 @@
     "format": "  {usage}%"
   },
   "custom/rofi-shutdown": {
-    "format": "󰐥 ",
+    "format": " 󰐥 ",
     "on-click": "env ~/.pc/bin/rofi-shutdown"
   },
   "memory": {
