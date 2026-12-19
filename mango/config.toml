@@ -165,6 +165,7 @@ exec_once = "protonvpn-app --start-minimized"
 [bind.default]
 "SUPER+SHIFT+c" = "spawn_shell,mmsg dispatch reload_config && systemctl --user restart mangobar && swaync-client -R && swaync-client -rs"
 "SUPER+D" = "spawn,rofi -show drun"
+"SUPER+R" = "spawn,rofi -show run"
 "SUPER+T" = "spawn,kitty"
 "SUPER+C" = "spawn,librewolf"
 "SUPER+E" = "spawn,nautilus"
@@ -280,7 +281,10 @@ app_id = "kitty"
 # All GNOME apps excl. Picture Viewer
 [[rule.window_rule]]
 focused_opacity = 0.75
-app_id = "org.gnome.*"
+app_id = "*gnome*"
+[[rule.window_rule]]
+focused_opacity = 1
+app_id = "org.gnome.Loupe"
 
 # Blueman
 [[rule.window_rule]]
@@ -292,15 +296,15 @@ app_id = "blueman"
 focused_opacity = 0.75
 app_id = "pavucontrol"
 
+# Metrolist
+[[rule.window_rule]]
+focused_opacity = 0.75
+app_id = "com.metrolist.desktop"
+
 # Mixtapes
 [[rule.window_rule]]
 focused_opacity = 0.75
 app_id = "com.pocoguy.Muse"
-
-# All GNOME apps excl. Picture Viewer
-[[rule.window_rule]]
-focused_opacity = 1
-app_id = "org.gnome.Loupe"
 
 # Popup & Layer rules
 
