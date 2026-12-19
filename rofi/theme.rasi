@@ -1,7 +1,7 @@
 /**
  * Heavily tweaked version of the "arthur" theme bundled in upstream Rofi.
- * User: Qball
- * Copyright: Dave Davenport
+ * User: Qball, mrdoge0
+ * Copyright: Dave Davenport, mrdoge0
  * Modded by: mrdoge0
  */
 
@@ -75,7 +75,7 @@ message {
     background-color: @tcyan;
 }
 message {
-    font: "FiraCode Nerd Font 8";
+    font: "GeistMono Nerd Font 8";
     color: @black;
 }
 inputbar {
@@ -85,7 +85,7 @@ inputbar {
     border: 4px 4px 0px 4px;
     border-radius:  15px 15px 0px 0px;
     border-color: #69b2f6;
-    font: "FiraCode Nerd Font 18";
+    font: "GeistMono Nerd Font 18";
 }
 entry,prompt,case-indicator {
     text-font: inherit;
