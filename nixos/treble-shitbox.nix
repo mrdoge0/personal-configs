@@ -91,4 +91,17 @@
     # Install Ollama models to HDD
     ollama.modelsDir = "/HDD/Ollama";
   };
+
+  # Declaratively set up XDG user dirs configuration
+  home-manager.users.Teto.home.file.".config/user-dirs.dirs".text = ''
+    XDG_DESKTOP_DIR="/HDD/Dosyalar/Masaüstü"
+    XDG_DOWNLOAD_DIR="/home/Teto/İndirilenler"
+    XDG_TEMPLATES_DIR="/HDD/Dosyalar/Şablonlar"
+    XDG_PUBLICSHARE_DIR="/HDD/Dosyalar/Genel"
+    XDG_DOCUMENTS_DIR="/HDD/Dosyalar/Belgeler"
+    XDG_MUSIC_DIR="/HDD/Dosyalar/Müzik"
+    XDG_PICTURES_DIR="/HDD/Dosyalar/Resimler"
+    XDG_VIDEOS_DIR="/HDD/Dosyalar/Videolar"
+    XDG_PROJECTS_DIR="/HDD/Dosyalar/Projeler"
+  '';
 }
