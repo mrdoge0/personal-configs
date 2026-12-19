@@ -2,4 +2,5 @@
 ## SYSTEM PROFILE DROP-IN
 ## 
 
-# Placeholder for now :3
+# Insert "~/.local/bin" to PATH
+export PATH="${PATH}:${HOME}/.local/bin"
