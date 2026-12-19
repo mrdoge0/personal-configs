@@ -284,7 +284,10 @@ app_id = "kitty"
 # All GNOME apps excl. Picture Viewer
 [[rule.window_rule]]
 focused_opacity = 0.75
-app_id = "*gnome*"
+app_id = "org.gnome.*"
+[[rule.window_rule]]
+focused_opacity = 0.75
+app_id = "gnome-*"
 [[rule.window_rule]]
 focused_opacity = 1
 app_id = "org.gnome.Loupe"
