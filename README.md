@@ -21,15 +21,32 @@ These are my personal and really heavily opinionated configuration and dotfile c
 | Zsh | | Zsh
 | Fastfetch | | Fastfetch | Any other Nerd Font can do the job for Fastfetch as well
 | MangoHud | | MangoHud
-| Kitty | | Kitty
+| Kitty | | Kitty, MangoWM | Preferred terminal app
 | MangoWM | | MangoWM
+| `psmisc` | | MangoWM
+| `xdg-user-dirs` | ☑️ | MangoWM
 | MangoBar | | MangoWM, MangoBar
-| Rofi | | MangoWM, Rofi
+| Rofi | | MangoWM, Rofi, `bin/rofi-shutdown`
 | SwayNC | | MangoWM, SwayNC
-| `swaylock-plugin` | | MangoWM | Through `bin/swaylock-custom`
+| SwayBG | | MangoWM
+| `swaylock-plugin` | | MangoWM, `bin/swaylock-custom` | Through `bin/swaylock-custom`
+| Blueman | ☑️ | MangoWM | Tries to start it up
+| `grim` | | MangoWM | Screenshot functionality
+| Nautilus | ☑️ | MangoWM | Preferred file manager app
 | Oh My Zsh | ☑️ | Zsh
 | Geist Fonts | | MangoWM, MangoBar, Rofi, SwayNC
 | GeistMono Nerd Font | | Kitty, Rofi | Any other Nerd Font can do the job for Fastfetch as well
+| KDE Connect | ☑️ | MangoWM | Tries to start it up
+| LibreWolf | ☑️ | MangoWM | Preferred browser
+| GNOME Characters | ☑️ | MangoWM | `SUPER+.` function
+| Bibata Cursors | | MangoWM | Preferred cursor
+
+* Recommended theming options alongside this dotfile pack:
+  * GTK3/4 theme: **adw-gtk3-dark**
+  * Qt5/6 theme (through Kvantum): **KvLibadwaitaDark**
+  * Icons: **Bibata-Modern-Classic**
+  * DM: **SDDM**
+  * SDDM theme: **Catppuccin-Mocha-Mauve**
 
 ## How to install?
 #### On non-NixOS distributions
@@ -42,10 +59,11 @@ So after installing the dependencies, you can use this command to install my dot
 ```
 # Clone the repo
 git clone --depth=1 https://github.com/mrdoge0/personal-configs -b main ${HOME}/.pc
+chmod +x ${HOME}/.pc/bin/*
 
 # Install profile.d
 sudo tee /etc/profile.d/zz-doge-personal-configs.sh <<EOF
-source ${HOME}/.pc/profile.d/personal-configs-profile.sh
+source \${HOME}/.pc/profile.d/personal-configs-profile.sh
 EOF
 
 # Back up old configs
