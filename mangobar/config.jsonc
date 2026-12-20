@@ -1,4 +1,7 @@
 {
+  "clock#time": {
+    "on-click": "swaync-client -t"
+  },
   "cpu": {
     "format": "  {usage}%"
   },
