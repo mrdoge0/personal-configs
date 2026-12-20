@@ -39,6 +39,15 @@ let
   ) { };
 
 
+  ## Raw Git repositories
+
+  # Fetch KvLibadwaita
+  kvlibadwaita = builtins.fetchGit {
+    url = "https://github.com/GabePoel/KvLibadwaita";
+    ref = "main";
+  };
+
+
   ## Flakes
 
   # Fetch the MangoBar HM Flake
@@ -706,6 +715,8 @@ in
           ".config/MangoHud/MangoHud.conf".source    = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/MangoHud.conf";
           ".config/rofi".source                      = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/rofi";
           ".config/swaync".source                    = config.lib.file.mkOutOfStoreSymlink "/home/Teto/.pc/swaync";
+          ".config/Kvantum/Colors".source            = "${kvlibadwaita}/src/Colors";
+          ".config/Kvantum/KvLibadwaita".source      = "${kvlibadwaita}/src/KvLibadwaita";
 
           # Dumb terminal time
           ".zshrc".text = ''
@@ -733,6 +744,90 @@ in
             gtk-icon-theme-name=MoreWaita
             gtk-application-prefer-dark-theme=true
             gtk-font-name=Geist 11
+          '';
+          ".config/Kvantum/kvantum.kvconfig".text = ''
+            [General]
+            theme=KvLibadwaitaDark
+          '';
+          ".config/qt6ct/qt6ct.conf".text = ''
+            [Appearance]
+            color_scheme_path=/home/Teto/.config/qt6ct/style-colors.conf
+            custom_palette=true
+            icon_theme=MoreWaita
+            standard_dialogs=default
+            style=kvantum-dark
+            
+            [Fonts]
+            fixed="GeistMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0"
+            general="Geist,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0"
+            
+            [Interface]
+            activate_item_on_single_click=1
+            buttonbox_layout=0
+            cursor_flash_time=1000
+            dialog_buttons_have_icons=1
+            double_click_interval=400
+            gui_effects=@Invalid()
+            keyboard_scheme=2
+            menus_have_icons=true
+            show_shortcuts_in_context_menus=true
+            stylesheets=@Invalid()
+            toolbutton_style=4
+            underline_shortcut=1
+            wheel_scroll_lines=3
+            
+            [SettingsWindow]
+            geometry=@ByteArray(\x1\xd9\xd0\xcb\0\x3\0\0\0\0\0\0\0\0\0\0\0\0\x4\x14\0\0\x3\xf8\0\0\0\0\0\0\0\0\0\0\x4\x14\0\0\x3\xf8\0\0\0\0\0\0\0\0\a\x80\0\0\0\0\0\0\0\0\0\0\x4\x14\0\0\x3\xf8)
+            
+            [Troubleshooting]
+            force_raster_widgets=1
+            ignored_applications=@Invalid()
+          '';
+          ".config/qt6ct/style-colors.conf".text = ''
+            [ColorScheme]
+            active_colors=#ffdfdfdf, #ff4d4d4d, #ff535353, #ff474747, #ff282828, #ff323232, #ffdfdfdf, #ffffffff, #ffdfdfdf, #ff2c2c2c, #ff2c2c2c, #ff000000, #ff3584e4, #ffffffff, #ff0057ae, #ffe040fb, #ff2e2e2e, #ff000000, #ff000000, #ffefefef, #80dfdfdf, #ff308cc6
+            disabled_colors=#ff696969, #ff4d4d4d, #ff535353, #ff474747, #ff282828, #ff323232, #ff696969, #ffffffff, #ff696969, #ff2c2c2c, #ff2c2c2c, #ff000000, #ff3584e4, #66ffffff, #ff0057ae, #ffe040fb, #ff2e2e2e, #ff000000, #ff000000, #ffefefef, #80dfdfdf, #ff919191
+            inactive_colors=#ffdfdfdf, #ff4d4d4d, #ff535353, #ff474747, #ff282828, #ff323232, #ffdfdfdf, #ffffffff, #ffdfdfdf, #ff2c2c2c, #ff2c2c2c, #ff000000, #ff3584e4, #ffffffff, #ff0057ae, #ffe040fb, #ff2e2e2e, #ff000000, #ff000000, #ffefefef, #80dfdfdf, #ff308cc6
+          '';
+          ".config/qt5ct/qt5ct.conf".text = ''
+            [Appearance]
+            color_scheme_path=/home/Teto/.config/qt5ct/style-colors.conf
+            custom_palette=true
+            icon_theme=MoreWaita
+            standard_dialogs=default
+            style=kvantum-dark
+            
+            [Fonts]
+            fixed="GeistMono Nerd Font,11,-1,5,50,0,0,0,0,0,Regular"
+            general="Geist,11,-1,5,50,0,0,0,0,0,Regular"
+            
+            [Interface]
+            activate_item_on_single_click=1
+            buttonbox_layout=0
+            cursor_flash_time=1000
+            dialog_buttons_have_icons=1
+            double_click_interval=400
+            gui_effects=@Invalid()
+            keyboard_scheme=2
+            menus_have_icons=true
+            show_shortcuts_in_context_menus=true
+            stylesheets=@Invalid()
+            toolbutton_style=4
+            underline_shortcut=1
+            wheel_scroll_lines=3
+            
+            [SettingsWindow]
+            geometry=@ByteArray(\x1\xd9\xd0\xcb\0\x3\0\0\0\0\0\0\0\0\0\0\0\0\x4\x14\0\0\x3\xf8\0\0\0\0\0\0\0\0\0\0\x4\x14\0\0\x3\xf8\0\0\0\0\0\0\0\0\a\x80\0\0\0\0\0\0\0\0\0\0\x4\x14\0\0\x3\xf8)
+            
+            [Troubleshooting]
+            force_raster_widgets=1
+            ignored_applications=@Invalid()
+          '';
+          ".config/qt5ct/style-colors.conf".text = ''
+            [ColorScheme]
+            active_colors=#ffdfdfdf, #ff4d4d4d, #ff535353, #ff474747, #ff282828, #ff323232, #ffdfdfdf, #ffffffff, #ffdfdfdf, #ff2c2c2c, #ff2c2c2c, #ff000000, #ff3584e4, #ffffffff, #ff0057ae, #ffe040fb, #ff2e2e2e, #ffffffff, #ff000000, #ffefefef, #80dfdfdf
+            disabled_colors=#ff696969, #ff4d4d4d, #ff535353, #ff474747, #ff282828, #ff323232, #ff696969, #ffffffff, #ff696969, #ff2c2c2c, #ff2c2c2c, #ff000000, #ff3584e4, #66ffffff, #ff0057ae, #ffe040fb, #ff2e2e2e, #ffffffff, #ff000000, #ffefefef, #80dfdfdf
+            inactive_colors=#ffdfdfdf, #ff4d4d4d, #ff535353, #ff474747, #ff282828, #ff323232, #ffdfdfdf, #ffffffff, #ffdfdfdf, #ff2c2c2c, #ff2c2c2c, #ff000000, #ff3584e4, #ffffffff, #ff0057ae, #ffe040fb, #ff2e2e2e, #ffffffff, #ff000000, #ffefefef, #80dfdfdf
           '';
         };
       };
