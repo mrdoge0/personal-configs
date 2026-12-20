@@ -1,21 +1,11 @@
 {
-  "clock#time": {
-    "on-click": "swaync-client -t"
-  },
-  "cpu": {
-    "format": "  {usage}%"
-  },
-  "custom/rofi-shutdown": {
-    "format": " 󰐥 ",
-    "on-click": "env ~/.pc/bin/rofi-shutdown"
-  },
-  "memory": {
-    "format": "  {}%"
-  },
+  // Modules on left
   "modules-left": [
     "workspaces",
     "window"
   ],
+
+  // Modules on right
   "modules-right": [
     "tray",
     "hideclients",
@@ -26,6 +16,14 @@
     "clock#time",
     "custom/rofi-shutdown"
   ],
+
+  // Module: tray
+  "tray": {
+    "icon-size": 18,
+    "spacing": 5
+  },
+
+  // Module: Network
   "network": {
     "format": "{icon} {ifname}",
     "format-alt": "↓ {down} | ↑ {up}",
@@ -42,6 +40,8 @@
       "󰤨 "
     ]
   },
+
+  // Module: Sound
   "pulseaudio": {
     "format": "{icon} {volume}% {bt}",
     "format-muted": "󰝟  {volume}% {bt}",
@@ -52,9 +52,29 @@
       "󰕾 "
     ]
   },
-  "sys-interval": 1,
-  "tray": {
-    "icon-size": 18,
-    "spacing": 5
-  }
+
+  // Module: CPU
+  "cpu": {
+    "format": "  {usage}%"
+  },
+
+  // Module: RAM
+  "memory": {
+    "format": "  {}%"
+  },
+
+  // Module: Clock
+  "clock#time": {
+    "format": "{:L%H:%M:%S}",
+    "on-click": "swaync-client -t"
+  },
+
+  // Module: Shutdown button
+  "custom/rofi-shutdown": {
+    "format": " 󰐥 ",
+    "on-click": "env ~/.pc/bin/rofi-shutdown"
+  },
+
+  // Update interval is 1 second
+  "sys-interval": 1
 }
