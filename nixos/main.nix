@@ -586,6 +586,21 @@ in
     polkit = {
       enable = true;
       enablePkexecWrapper = true;
+      extraConfig = ''
+        polkit.addRule(function (action, subject) {
+          if (subject.isInGroup("users") && [
+            "org.freedesktop.login1.reboot",
+            "org.freedesktop.login1.reboot-multiple-sessions",
+            "org.freedesktop.login1.power-off",
+            "org.freedesktop.login1.power-off-multiple-sessions",
+          ].indexOf(action.id) !== -1) {
+            return polkit.Result.YES;
+          }
+          if (action.id == "io.github.thetumultuousunicornofdarkness.cpu-x-daemon" && subject.isInGroup("wheel")) {
+            return polkit.Result.YES;
+          }
+        });
+      '';
     };
 
     # RTKit (useful for PipeWire)
