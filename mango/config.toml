@@ -161,9 +161,6 @@ exec_once = "kdeconnectd"
 exec_once = "kdeconnect-indicator"
 exec_once = "blueman-applet"
 
-# App autostarts
-exec_once = "protonvpn-app --start-minimized"
-
 # Keyboard binds
 [bind.default]
 "SUPER+SHIFT+c" = "spawn_shell,mmsg dispatch reload_config && systemctl --user restart mangobar && swaync-client -R && swaync-client -rs"
@@ -174,6 +171,7 @@ exec_once = "protonvpn-app --start-minimized"
 "SUPER+E" = "spawn,nautilus"
 "SUPER+G" = "spawn,steam"
 "SUPER+O" = "spawn,obsidian"
+"SUPER+V" = "spawn,protonvpn-app"
 "SUPER+period" = "spawn,gnome-characters"
 "SUPER+SHIFT+E" = "spawn_shell,~/.pc/bin/rofi-shutdown"
 "SUPER+SHIFT+Q" = "killclient,"
