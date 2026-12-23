@@ -737,6 +737,8 @@ in
             gtk-icon-theme-name=MoreWaita
             gtk-application-prefer-dark-theme=true
             gtk-font-name=Geist 11
+            gtk-cursor-theme-name=Bibata-Modern-Classic
+            gtk-cursor-theme-size=36
           '';
           ".config/gtk-4.0/settings.ini".text = ''
             [Settings]
@@ -744,6 +746,8 @@ in
             gtk-icon-theme-name=MoreWaita
             gtk-application-prefer-dark-theme=true
             gtk-font-name=Geist 11
+            gtk-cursor-theme-name=Bibata-Modern-Classic
+            gtk-cursor-theme-size=36
           '';
           ".config/Kvantum/kvantum.kvconfig".text = ''
             [General]
@@ -836,10 +840,13 @@ in
       dconf.settings = {
         # Declaratively set up the theming-related dconf vars
         "org/gnome/desktop/interface" = {
-          color-scheme = "prefer-dark";
-          gtk-theme    = "adw-gtk3-dark";
-          icon-theme   = "MoreWaita";
-          font-name    = "Geist 11";
+          color-scheme        = "prefer-dark";
+          gtk-theme           = "adw-gtk3-dark";
+          icon-theme          = "MoreWaita";
+          font-name           = "Geist 11";
+          monospace-font-name = "GeistMono Nerd Font 11";
+          cursor-theme        = "Bibata-Modern-Classic";
+          cursor-size         = "36";
         };
       };
 
