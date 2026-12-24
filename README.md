@@ -44,7 +44,8 @@ These are my personal and really heavily opinionated configuration and dotfile c
 * Recommended theming options alongside this dotfile pack:
   * GTK3/4 theme: **adw-gtk3-dark**
   * Qt5/6 theme (through Kvantum): **KvLibadwaitaDark**
-  * Icons: **Bibata-Modern-Classic**
+  * Icons: **MoreWaita**
+  * Cursor: **Bibata-Modern-Classic**
   * DM: **SDDM**
   * SDDM theme: **Catppuccin-Mocha-Mauve**
 
@@ -103,7 +104,7 @@ done
   * Declaratively cloning the repo via the `home-git-clone` HM flake.
   * Declaratively setting up symlinks and dumb terminals via Home Manager's `home.file."(path)"` entries.
 
-## Installing the NixOS config.
+## Installing the NixOS config
 * Format your boot drive with the partitioning that you want. Just notice that the UEFI import assumes that you have a merged `/boot` that has both the kernel and EFI in it.
 * Mount the boot drive partitions to the live system's `/mnt`.
 * Generate your `hardware-configuration.nix` and download the template dumb terminal:
@@ -113,7 +114,7 @@ sudo rm -f /mnt/etc/nixos/configuration.nix
 sudo wget https://raw.githubusercontent.com/mrdoge0/personal-configs/refs/heads/main/nixos/configuration.template.nix -O /mnt/etc/nixos/configuration.nix
 ```
 * Edit your dumb terminal using your favorite editor. You'll want to edit out:
-  * (Optional) **System preset**. Full presets are self explanatorily the full packages while the lite presets do not have any gaming or local AI stuff enabled and are more suited to lower-end machines. There are four generic presets that you can use:
+  * (Optional) **System preset**. *Full* presets are self explanatorily the full packages while the *Lite* presets do not have any gaming or local AI stuff enabled and are more suited to lower-end machines. There are four generic presets that you can use:
     * `system-full-generic-english.nix`
     * `system-full-generic-turkish.nix`
     * `system-lite-generic-english.nix`
@@ -131,3 +132,8 @@ sudo nixos-install --option 'extra-substituters' 'https://nyx-cache.chaotic.cx/'
 * Reboot
 * Upon the first boot, don't be surprised if some stuff are borked. First reboot in, Home Manager will set up the rest of the dotfiles and nix-flatpak will start installing the Flatpak packages. Take your time with the first boot.
 * Enjoy.
+
+## Special thanks:
+* **All the authors, maintainers and funders of all these open source projects**.
+* **All the project wikis and config templates**; mainly the NixOS Wiki.
+* **ErikReider** for his SwayNC dotfile.
