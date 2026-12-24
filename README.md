@@ -104,4 +104,30 @@ done
   * Declaratively setting up symlinks and dumb terminals via Home Manager's `home.file."(path)"` entries.
 
 ## Installing the NixOS config.
-(will finish)
+* Format your boot drive with the partitioning that you want. Just notice that the UEFI import assumes that you have a merged `/boot` that has both the kernel and EFI in it.
+* Mount the boot drive partitions to the live system's `/mnt`.
+* Generate your `hardware-configuration.nix` and download the template dumb terminal:
+```
+sudo nixos-generate-config --root /mnt
+sudo rm -f /mnt/etc/nixos/configuration.nix
+sudo wget https://raw.githubusercontent.com/mrdoge0/personal-configs/refs/heads/main/nixos/configuration.template.nix -O /mnt/etc/nixos/configuration.nix
+```
+* Edit your dumb terminal using your favorite editor. You'll want to edit out:
+  * (Optional) **System preset**. Full presets are self explanatorily the full packages while the lite presets do not have any gaming or local AI stuff enabled and are more suited to lower-end machines. There are four generic presets that you can use:
+    * `system-full-generic-english.nix`
+    * `system-full-generic-turkish.nix`
+    * `system-lite-generic-english.nix`
+    * `system-lite-genetic-turkish.nix`
+  * **Hostname**. The generic presets DO NOT set them for you, and you should set it yourself if you don't want your hostname to be `nixos`.
+  * **Timezone and keymap**. In English presets, they are NOT set up for you. In Turkish presets, they are defaulted to `tr` and `Europe/Istanbul`, and you can change them using `lib.mkForce`.
+  * **Password**. Mainly for my own privacy, I leave the main user's password to the dumb terminal.
+  * **Hardware-related configurations**. These configs are stripped out of anything hardware (except ultra generic stuff like `hardware.graphics.enable`), so you have to set up your HW's config in your own dumb terminal. The NixOS Wiki is your friend here. Also, you can use my hardware snippets over at `treble-imports`.
+* Ready, set, go! Assure that you have a stable internet connection, and install NixOS using:
+```
+cd /mnt
+sudo nixos-install --option 'extra-substituters' 'https://nyx-cache.chaotic.cx/' --option extra-trusted-public-keys "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
+```
+ (The Chaotic stuff is important since the config uses some Chaotic packages)
+* Reboot
+* Upon the first boot, don't be surprised if some stuff are borked. First reboot in, Home Manager will set up the rest of the dotfiles and nix-flatpak will start installing the Flatpak packages. Take your time with the first boot.
+* Enjoy.
