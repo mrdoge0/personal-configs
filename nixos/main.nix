@@ -996,6 +996,7 @@ in
         usbutils
         vulkan-tools
         xwininfo
+        yt-dlp
 
         # FS progs
         btrfs-progs
@@ -1081,6 +1082,7 @@ in
       xdg-user-dirs
 
       # Terminal programs
+      curl
       fastfetch
       lsd
       openssl
@@ -1088,6 +1090,7 @@ in
       rar
       unrar
       unzip
+      wget
       zip
 
       # Tiling WM Plugins and Kitty terminal
