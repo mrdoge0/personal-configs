@@ -28,20 +28,20 @@
     lact.enable = true;
 
     # Ollama
-    ollama = {
+    #ollama = {
       # Main config
       # services.ollama.package is expected from the dGPU Treble snippets
-      enable = true;
-      syncModels = true;
-      user = "ollama";
-      group = "ollama";
+      #enable = true;
+      #syncModels = true;
+      #user = "ollama";
+      #group = "ollama";
 
       # Models to use
-      loadModels = [
+      #loadModels = [
         # GPT-OSS (20B since I can't afford WS GPUs :D)
-        "gpt-oss:20b"
-      ];
-    };
+        #"gpt-oss:20b"
+      #];
+    #};
   };
 
   # Programs
