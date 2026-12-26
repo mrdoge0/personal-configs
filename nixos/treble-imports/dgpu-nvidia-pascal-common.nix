@@ -15,7 +15,7 @@
 
   # Black magic
   hardware.nvidia = {
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+    branch = "legacy_580";
     open = lib.mkForce false;
   };
 }
