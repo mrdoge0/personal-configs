@@ -50,9 +50,6 @@ let
 
   ## Flakes
 
-  # Fetch Chaotic
-  chaotic = builtins.getFlake "github:chaotic-cx/nyx/nyxpkgs-unstable";
-
   # Fetch the MangoBar HM Flake
   mangobar = builtins.getFlake "github:mangowm/mangobar/main";
 
@@ -68,9 +65,6 @@ in
 
     # External: Home Manager
     (import "${home-manager}/nixos")
-
-    # Flake: Chaotic
-    chaotic.nixosModules.default
   ];
 
   # Core Nix PM config
@@ -1059,12 +1053,6 @@ in
       # Teto (for compatibility of the HDD's permissions between conventional distros and NixOS)
       Teto.gid = 1000;
     };
-  };
-
-  # Chaotic options
-  chaotic = {
-    # Enable mesa-git
-    mesa-git.enable = true;
   };
 
   # Environment
