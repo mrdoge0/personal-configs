@@ -9,6 +9,14 @@
 }:
 
 {
+  # Nixpkgs overlays
+  nixpkgs.overlays = [
+    (final: prev: {
+      ollama = prev.ollama-vulkan.overrideAttrs (old: {
+        SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+      });
+    })
+  ];
   # Services
   services = {
     # Guest rule for SSH
