@@ -1021,7 +1021,6 @@ in
         # Development
         android-studio
         android-tools
-        edl
         github-cli
         heimdall
         scrcpy
