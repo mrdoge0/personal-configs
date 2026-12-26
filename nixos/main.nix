@@ -76,12 +76,29 @@ in
     # Although I will set stateVersion to 27.05
     stateVersion = "27.05";
   };
-  nixpkgs.config = {
-    # Proprietary packages are a good idea because I'm not a femboy yet (though I'm on the path :D)
-    allowUnfree = true;
+  nixpkgs = {
+    config = {
+      # Proprietary packages are a good idea because I'm not a femboy yet (though I'm on the path :D)
+      allowUnfree = true;
 
-    # For some reason unstable won't build anymore w/o this
-    problems.handlers."gtk+".broken = "warn";
+      # For some reason unstable won't build anymore w/o this
+      problems.handlers."gtk+".broken = "warn";
+    };
+
+    overlays = [
+      (final: prev: {
+        proton-vpn = prev.proton-vpn.overrideAttrs (old: {
+          nativeBuildInputs = builtins.filter (n: n.name != "python-metadata-check-hook")
+            old.nativeBuildInputs;
+        });
+      })
+      (final: prev: {
+        edl = prev.edl.overrideAttrs (old: {
+          nativeBuildInputs = builtins.filter (n: n.name != "python-metadata-check-hook")
+            old.nativeBuildInputs;
+        });
+      })
+];
   };
   nix = {
     # Auto grabage collect is a good idea when your system drive is only 256GB
@@ -1021,6 +1038,7 @@ in
         # Development
         android-studio
         android-tools
+        edl
         github-cli
         heimdall
         scrcpy
