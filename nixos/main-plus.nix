@@ -14,9 +14,11 @@
     (final: prev: {
       ollama-vulkan = prev.ollama-vulkan.overrideAttrs (old: {
         SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+        CMAKE_TLS_VERIFY = "0";
       });
     })
   ];
+  
   # Services
   services = {
     # Guest rule for SSH
