@@ -88,17 +88,15 @@ in
     overlays = [
       (final: prev: {
         proton-vpn = prev.proton-vpn.overrideAttrs (old: {
-          nativeBuildInputs = builtins.filter (n: n.name != "python-metadata-check-hook")
-            old.nativeBuildInputs;
+          dontCheckPythonMetadata = true;
         });
       })
       (final: prev: {
         edl = prev.edl.overrideAttrs (old: {
-          nativeBuildInputs = builtins.filter (n: n.name != "python-metadata-check-hook")
-            old.nativeBuildInputs;
+          dontCheckPythonMetadata = true;
         });
       })
-];
+    ];
   };
   nix = {
     # Auto grabage collect is a good idea when your system drive is only 256GB
