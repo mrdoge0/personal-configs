@@ -57,7 +57,7 @@ case ${1} in
       m_print_info 'Going with LibreWolf!'
       librewolf &
       exit 0
-    if chromium --version > /dev/null 2> /dev/null; then
+    elif chromium --version > /dev/null 2> /dev/null; then
       m_print_info 'Going with Chromium!'
       chromium &
       exit 0
