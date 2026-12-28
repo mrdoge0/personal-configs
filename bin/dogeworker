@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Multi-call binary to manage some stuff in my dotfile setups
+
+# Source the shell-common.sh
+source "$(dirname ${0}:A)/../libexec/shell-common.sh"
+
+# Functions
+case ${1} in
+  set-wallpaper) # Set wallpaper
+    [ -z "${2}" ] && m_print_warn 'Please specify an image path.' && exit 1
+    
+    if swaybg --version > /dev/null 2> /dev/null; then
+      m_print_info 'Going with swaybg!'
+      killall swaybg || killall .swaybg-wrapped || true
+      swaybg -m fill -i "${2}" &
+      exit 0
+    elif feh --version > /dev/null 2> /dev/null; then
+      m_print_info 'Going with feh!'
+      killall feh || killall .feh-wrapped || true
+      feh --bg-fill "${2}" &
+      exit 0
+    else
+      m_print_warn 'Install either swaybg (recommended for wayland systems) or feh (recommended for x11 systems) and try again.'
+      exit 1
+    fi;;
+  launch-fm) # Launch a file manager
+    if nautilus --version > /dev/null 2> /dev/null; then
+      m_print_info 'going with nautilus!'
+      nautilus &
+    else
+      m_print_warn 'Please install a file manager and try again.'
+      exit 1
+    fi;;
+esac
+      
