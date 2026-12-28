@@ -10,25 +10,59 @@ case ${1} in
     [ -z "${2}" ] && m_print_warn 'Please specify an image path.' && exit 1
     
     if swaybg --version > /dev/null 2> /dev/null; then
-      m_print_info 'Going with swaybg!'
+      m_print_info 'Going with SwayBG!'
       killall swaybg || killall .swaybg-wrapped || true
       swaybg -m fill -i "${2}" &
       exit 0
     elif feh --version > /dev/null 2> /dev/null; then
-      m_print_info 'Going with feh!'
+      m_print_info 'Going with FeH!'
       killall feh || killall .feh-wrapped || true
       feh --bg-fill "${2}" &
       exit 0
     else
-      m_print_warn 'Install either swaybg (recommended for wayland systems) or feh (recommended for x11 systems) and try again.'
+      m_print_warn 'Install either SwayBG (recommended for Wayland setups) or FeH (recommended for X11 setups) and try again.'
       exit 1
     fi;;
   launch-fm) # Launch a file manager
     if nautilus --version > /dev/null 2> /dev/null; then
-      m_print_info 'going with nautilus!'
+      m_print_info 'going with Nautilus!'
       nautilus &
+      exit 0
+    elif dolphin --version > /dev/null 2> /dev/null; then
+      m_print_info 'going with Dolphin!'
+      dolphin &
+      exit 0
+    elif pcmanfm-qt --version > /dev/null 2> /dev/null; then
+      m_print_info 'going with PCManFM-Qt!'
+      pcmanfm-qt &
+      exit 0
+    elif thunar --version > /dev/null 2> /dev/null; then
+      m_print_info 'going with Thunar!'
+      thunar &
+      exit 0
     else
-      m_print_warn 'Please install a file manager and try again.'
+      m_print_warn 'Please install one of these file managers and try again:'
+      m_print_warn ' Nautilus (recommended),'
+      m_print_warn ' Dolphin,'
+      m_print_warn ' PCManFM-Qt,'
+      m_print_warn ' Thunar.'
+      exit 1
+    fi;;
+  launch-browser) # Launch a browser
+    if zen --version > /dev/null 2> /dev/null; then
+      m_print_info 'Going with Zen Browser!'
+      zen &
+      exit 0
+    elif librewolf --version > /dev/null 2> /dev/null; then
+      m_print_info 'Going with LibreWolf!'
+      librewolf &
+      exit 0
+    if chromium --version > /dev/null 2> /dev/null; then
+      m_print_info 'Going with Chromium!'
+      chromium &
+      exit 0
+    else
+      m_print_warn 'no browser known by the script is installed!'
       exit 1
     fi;;
 esac
