@@ -65,5 +65,34 @@ case ${1} in
       m_print_warn 'no browser known by the script is installed!'
       exit 1
     fi;;
+  launch-terminal) # Launch a terminal
+    if kitty --version > /dev/null 2> /dev/null; then
+      m_print_info 'Going with Kitty!'
+      kitty &
+      exit 0
+    elif alacritty --version > /dev/null 2> /dev/null; then
+      m_print_info 'Going with Alacritty!'
+      alacritty &
+      exit 0
+    else
+      m_print_warn 'Please install Kitty (recommended) or Alacritty and try again.'
+      exit 1
+    fi;;
+  service-autostart) # Conduct a service autostart on tiling WMs
+    if [ -z "$(systemctl --user status xdg-user-dirs.service 2> /dev/null | grep 'enabled;')" ]; then
+      m_print_info "Updating XDG user dirs"
+      xdg-user-dirs-update
+    fi
+    if [ -z "$(ps -A | grep "blueman-applet$")" ]; then
+      m_print_info "Starting: Blueman"
+      blueman-applet &
+    fi
+    if kdeconnectd --version > /dev/null 2> /dev/null && [ -z "$(ps -A | grep "kdeconnectd$")" ]; then
+      m_print_info 'Starting: KDE Connect'
+      kdeconnectd &
+      kdeconnect-indicator &
+    fi;;
+  --help|-h|*) # Help or unknown
+    echo 'to be made: help'
+    exit 0;;
 esac
-      
