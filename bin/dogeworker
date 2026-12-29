@@ -78,6 +78,19 @@ case ${1} in
       m_print_warn 'Please install Kitty (recommended) or Alacritty and try again.'
       exit 1
     fi;;
+  launch-sound-control) # Launch a pavucontrol implementation
+    if pwvucontrol --version > /dev/null 2> /dev/null; then
+      m_print_info 'Going with Pwvucontrol!'
+      pwvucontrol &
+      exit 0
+    elif pavucontrol --version > /dev/null 2> /dev/null; then
+      m_print_info 'Going with Pavucontrol!'
+      pavucontrol &
+      exit 0
+    else
+      m_print_warn 'Please install Pwvucontrol (recommended) or Pavucontrol and try again.'
+      exit 1
+    fi;;
   service-autostart) # Conduct a service autostart on tiling WMs
     if [ -z "$(systemctl --user status xdg-user-dirs.service 2> /dev/null | grep 'enabled;')" ]; then
       m_print_info "Updating XDG user dirs"
