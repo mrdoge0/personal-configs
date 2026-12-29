@@ -46,6 +46,7 @@
     "format": "{icon} {volume}% {bt}",
     "format-muted": "󰝟  {volume}% {bt}",
     "icon-bluetooth": "󰂯",
+    "on-click": "env ~/.pc/bin/dogeworker launch-sound-control",
     "icons": [
       "󰝟 ",
       "󰕿 ",
