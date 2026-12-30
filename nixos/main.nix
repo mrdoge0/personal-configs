@@ -43,7 +43,7 @@ let
 
   # Fetch KvLibadwaita
   kvlibadwaita = builtins.fetchGit {
-    url = "https://github.com/GabePoel/KvLibadwaita";
+    url = "https://github.com/mrdoge0/KvLibadwaita";
     ref = "main";
   };
 
