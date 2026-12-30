@@ -20,56 +20,56 @@
 		{
 			"type": "os",
 			"key": "┏ 󰀲 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{name} {version} {codename}"
 		},
 
 		{
 			"type": "kernel",
 			"key": "┣ 󰌽 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{sysname} {release}"
 		},
 
 		{
 			"type": "packages",
 			"key": "┣ 󰏓 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{dpkg} (Termux)"
 		},
 
 		{
 			"type": "de",
 			"key": "┣  ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{pretty-name} {version}"
 		},
 
 		{
 			"type": "wm",
 			"key": "┣ 󱂬 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{pretty-name} ({protocol-name})"
 		},
 
 		{
 			"type": "terminal",
 			"key": "┣  ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{pretty-name} {version}"
 		},
 
 		{
 			"type": "localip",
 			"key": "┣ 󰩟 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{ipv4}"
 		},
 		
 		{
 			"type": "locale",
 			"key": "┗  ",
-			"keyColor": "green"
+			"keyColor": "magenta"
 		},
 
 		"break",
@@ -79,92 +79,58 @@
 		{
 			"type": "host",
 			"key": "┏ 󰇅 ",
-			"keyColor": "green"
+			"keyColor": "magenta"
 		},
 
 		{
 			"type": "cpu",
 			"key": "┣ 󰻠 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{vendor} {name} ({core-types}C @ {freq-max})"
 		},
 		
 		{
 			"type": "gpu",
 			"key": "┣ 󰈐 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{vendor} {name}"
 		},
 		
 		{
 			"type": "memory",
 			"key": "┣ 󰍛 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{used} / {total} ({percentage})"
 		},
 		
         {
 			"type": "swap",
 			"key": "┃ ┗ 󰓡 ",
-			"keyColor": "green",
-			"format": "[ZRAM] {used} / {total} ({percentage})"
+			"keyColor": "magenta",
+			"format": "[ZRAM + Swap] {used} / {total} ({percentage})"
 		},
 		
 		{
 			"type": "disk",
 			"key": "┣ 󰉋 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "[{mountpoint}] {size-used} / {size-total} ({size-percentage})"
 		},
 		
 		{
 			"type": "display",
 			"key": "┣ 󰍹 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "[{name}] {width}x{height} @ {refresh-rate} (x {scale-factor})"
 		},
 		
 		{
 			"type": "uptime",
 			"key": "┗ 󰁝 ",
-			"keyColor": "green",
+			"keyColor": "magenta",
 			"format": "{formatted}"
 		},
 		
-		"break"//,
-
-		// Customization Corner
-		
-		//{
-		//	"type": "theme",
-		//	"key": "┏ 󰃣 ",
-		//	"keyColor": "green"
-		//},
-		
-		//{
-		//	"type": "icons",
-		//	"key": "┣  ",
-		//	"keyColor": "green"
-		//},
-		
-		//{
-		//	"type": "font",
-		//	"key": "┣ 󰛖 ",
-		//	"keyColor": "green",
-		//	"format": "{font2}"
-		//},
-		
-		//{
-		//	"type": "terminalfont",
-		//	"key": "┃ ┗  ",
-		//	"keyColor": "green",
-		//	"format": "{combined}"
-		//},
-		
-		//{
-		//	"type": "cursor",
-		//	"key": "┗ 󰇀 ",
-		//	"keyColor": "green"
-		//}
+		"break"
 	]
 }
