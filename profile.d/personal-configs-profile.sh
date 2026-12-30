@@ -13,6 +13,9 @@ export PATH="${PATH}:${HOME}/.local/bin"
 #   A) already set up declaratively in my NixOS config
 #   B) breaks down with a NixOS environment
 if [ ! -f '/etc/NIXOS' ]; then
+  # Use Qt6ct (already declaratively set up in NixOS)
+  export QT_QPA_PLATFORMTHEME='qt6ct'
+  
   # Auto-daemonize the CPU-X (already declaratively set up in NixOS)
   export CPUX_ARGS='-d'
 fi
