@@ -146,7 +146,7 @@
 			"type": "font",
 			"key": "┣ 󰛖 ",
 			"keyColor": "magenta",
-			"format": "{font2}"
+			"format": "{font1}"
 		},
 		
 		{
