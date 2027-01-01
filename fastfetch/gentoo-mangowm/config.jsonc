@@ -37,7 +37,7 @@
 			"type": "packages",
 			"key": "┣ 󰏓 ",
 			"keyColor": "magenta",
-			"format": "{emerge} (Portage) | {nix-system} (Nix) | {nix-user} (Nix User) | {flatpak-all} (Flatpak)"
+			"format": "{emerge} (Portage) | {nix-default} (Nix) | {flatpak-all} (Flatpak)"
 		},
 
 		{
