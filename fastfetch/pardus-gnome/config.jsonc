@@ -1,0 +1,171 @@
+{
+	"$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+	
+	// Logo image
+	"logo": {
+		"type": "chafa", 
+		"source": "~/.pc/fastfetch/miki.png", 
+		"width": 54
+	},
+	
+	"modules": [
+		// Title
+		{
+			"type": "title",
+			"format": "━━━━━━┫ {user-name-colored} @ {host-name-colored} ┣━━━━━━"
+		},
+
+		"break",
+
+		// Software Corner
+		
+		{
+			"type": "os",
+			"key": "┏ 󰄛 ",
+			"keyColor": "magenta",
+			"format": "{pretty-name}"
+		},
+
+		{
+			"type": "kernel",
+			"key": "┣ 󰌽 ",
+			"keyColor": "magenta",
+			"format": "{sysname} {release}"
+		},
+
+		{
+			"type": "packages",
+			"key": "┣ 󰏓 ",
+			"keyColor": "magenta",
+			"format": "{dpkg} (APT) | {flatpak-all} (Flatpak) | {snap} (Snap)"
+		},
+
+		{
+			"type": "de",
+			"key": "┣ 󰊬 ",
+			"keyColor": "magenta",
+			"format": "{pretty-name} {version}"
+		},
+
+		{
+			"type": "wm",
+			"key": "┣ 󱂬 ",
+			"keyColor": "magenta",
+			"format": "{pretty-name} ({protocol-name})"
+		},
+
+		{
+			"type": "terminal",
+			"key": "┣  ",
+			"keyColor": "magenta",
+			"format": "{pretty-name} {version}"
+		},
+
+		{
+			"type": "localip",
+			"key": "┣ 󰩟 ",
+			"keyColor": "magenta",
+			"format": "{ipv4}"
+		},
+		
+		{
+			"type": "locale",
+			"key": "┗  ",
+			"keyColor": "magenta"
+		},
+
+		"break",
+
+		// Hardware Corner
+
+		{
+			"type": "host",
+			"key": "┏ 󰇅 ",
+			"keyColor": "magenta"
+		},
+
+		{
+			"type": "cpu",
+			"key": "┣ 󰻠 ",
+			"keyColor": "magenta",
+			"format": "{name} ({cores-physical}C / {cores-logical}T @ {freq-max})"
+		},
+		
+		{
+			"type": "gpu",
+			"key": "┣ 󰈐 ",
+			"keyColor": "magenta",
+			"format": "{vendor} {name}"
+		},
+		
+		{
+			"type": "memory",
+			"key": "┣ 󰍛 ",
+			"keyColor": "magenta",
+			"format": "{used} / {total} ({percentage})"
+		},
+		
+        	{
+			"type": "swap",
+			"key": "┃ ┗ 󰓡 ",
+			"keyColor": "magenta",
+			"format": "[ZRAM] {used} / {total} ({percentage})"
+		},
+		
+		{
+			"type": "disk",
+			"key": "┣ 󰉋 ",
+			"keyColor": "magenta",
+			"format": "[{mountpoint}] {size-used} / {size-total} ({size-percentage})"
+		},
+		
+		{
+			"type": "display",
+			"key": "┣ 󰍹 ",
+			"keyColor": "magenta",
+			"format": "[{name}] {width}x{height} @ {refresh-rate} (x {scale-factor})"
+		},
+		
+		{
+			"type": "uptime",
+			"key": "┗ 󰁝 ",
+			"keyColor": "magenta"
+		},
+		
+		"break",
+
+		// Customization Corner
+		
+		{
+			"type": "theme",
+			"key": "┏ 󰃣 ",
+			"keyColor": "magenta"
+		},
+		
+		{
+			"type": "icons",
+			"key": "┣  ",
+			"keyColor": "magenta"
+		},
+		
+		{
+			"type": "font",
+			"key": "┣ 󰛖 ",
+			"keyColor": "magenta",
+			"format": "{font2}"
+		},
+		
+		{
+			"type": "terminalfont",
+			"key": "┃ ┗  ",
+			"keyColor": "magenta",
+			"format": "{combined}"
+		},
+		
+		{
+			"type": "cursor",
+			"key": "┗ 󰇀 ",
+			"keyColor": "magenta"
+		}
+	]
+}
