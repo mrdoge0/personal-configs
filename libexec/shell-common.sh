@@ -7,7 +7,7 @@
 if [ -f '/system/build.prop' ]; then
 	# Android
 	SHDISTRO='Android'
-elif [ -d '/nix/store' ]; then
+elif [ -f '/etc/NIXOS' ]; then
 	# NixOS
 	SHDISTRO='NixOS'
 elif [ -d '/System/Library' ]; then
